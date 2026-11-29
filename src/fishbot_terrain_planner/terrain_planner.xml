@@ -1,0 +1,6 @@
+<library path="fishbot_terrain_planner">
+  <class name="fishbot_terrain_planner/TerrainNavfnPlanner"
+         type="fishbot_terrain_planner::TerrainNavfnPlanner" base_class_type="nav2_core::GlobalPlanner">
+    <description>Navfn XY planning with actual known surface heights for 3D controller transforms.</description>
+  </class>
+</library>

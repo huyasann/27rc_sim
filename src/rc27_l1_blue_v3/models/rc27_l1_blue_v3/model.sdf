@@ -1,0 +1,1069 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.6">
+  <model name="rc27_l1_blue_v3">
+    <static>true</static>
+    <link name="field">
+      <pose>0 0 0 0 -0 0</pose>
+    </link>
+    <link name="l1_top_team">
+      <pose>-1.5 0 0.60299999999999998 0 -0 0</pose>
+      <visual name="visual_0">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <box>
+            <size>3 6 0.0060000000000000001</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.58823499999999995 0.84313700000000003 0.86274499999999998 1</ambient>
+          <diffuse>0.58823499999999995 0.84313700000000003 0.86274499999999998 1</diffuse>
+          <specular>0 0 0 1</specular>
+        </material>
+      </visual>
+      <collision name="collision_0">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <box>
+            <size>3 6 0.0060000000000000001</size>
+          </box>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>1.0</mu>
+              <mu2>1.0</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+    </link>
+    <link name="l1_sidewall_north">
+      <pose>-1.25 2.9750000000000001 0.29999999999999999 0 -0 0</pose>
+      <visual name="visual_0">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <box>
+            <size>3.5 0.050000000000000003 0.59999999999999998</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.74509800000000004 0.74509800000000004 0.72548999999999997 1</ambient>
+          <diffuse>0.74509800000000004 0.74509800000000004 0.72548999999999997 1</diffuse>
+          <specular>0 0 0 1</specular>
+        </material>
+      </visual>
+      <collision name="collision_0">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <box>
+            <size>3.5 0.050000000000000003 0.59999999999999998</size>
+          </box>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>1.0</mu>
+              <mu2>1.0</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+    </link>
+    <link name="l1_sidewall_south">
+      <pose>-1.25 -2.9750000000000001 0.29999999999999999 0 -0 0</pose>
+      <visual name="visual_0">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <box>
+            <size>3.5 0.050000000000000003 0.59999999999999998</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.74509800000000004 0.74509800000000004 0.72548999999999997 1</ambient>
+          <diffuse>0.74509800000000004 0.74509800000000004 0.72548999999999997 1</diffuse>
+          <specular>0 0 0 1</specular>
+        </material>
+      </visual>
+      <collision name="collision_0">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <box>
+            <size>3.5 0.050000000000000003 0.59999999999999998</size>
+          </box>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>1.0</mu>
+              <mu2>1.0</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+    </link>
+    <link name="l1_sidewall_west_south">
+      <pose>-2.9750000000000001 -2.3999999999999999 0.29999999999999999 0 -0 0</pose>
+      <visual name="visual_0">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <box>
+            <size>0.050000000000000003 1.2 0.59999999999999998</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.74509800000000004 0.74509800000000004 0.72548999999999997 1</ambient>
+          <diffuse>0.74509800000000004 0.74509800000000004 0.72548999999999997 1</diffuse>
+          <specular>0 0 0 1</specular>
+        </material>
+      </visual>
+      <collision name="collision_0">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <box>
+            <size>0.050000000000000003 1.2 0.59999999999999998</size>
+          </box>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>1.0</mu>
+              <mu2>1.0</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+    </link>
+    <link name="l1_sidewall_west_north">
+      <pose>-2.9750000000000001 1.1000000000000001 0.29999999999999999 0 -0 0</pose>
+      <visual name="visual_0">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <box>
+            <size>0.050000000000000003 3.7999999999999998 0.59999999999999998</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.74509800000000004 0.74509800000000004 0.72548999999999997 1</ambient>
+          <diffuse>0.74509800000000004 0.74509800000000004 0.72548999999999997 1</diffuse>
+          <specular>0 0 0 1</specular>
+        </material>
+      </visual>
+      <collision name="collision_0">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <box>
+            <size>0.050000000000000003 3.7999999999999998 0.59999999999999998</size>
+          </box>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>1.0</mu>
+              <mu2>1.0</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+    </link>
+    <link name="l1_guard_north">
+      <pose>-1.25 2.9750000000000001 0.625 0 -0 0</pose>
+      <visual name="visual_0">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <box>
+            <size>3.5 0.050000000000000003 0.050000000000000003</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.74509800000000004 0.74509800000000004 0.72548999999999997 1</ambient>
+          <diffuse>0.74509800000000004 0.74509800000000004 0.72548999999999997 1</diffuse>
+          <specular>0 0 0 1</specular>
+        </material>
+      </visual>
+      <collision name="collision_0">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <box>
+            <size>3.5 0.050000000000000003 0.050000000000000003</size>
+          </box>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>1.0</mu>
+              <mu2>1.0</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+    </link>
+    <link name="l1_guard_south">
+      <pose>-1.25 -2.9750000000000001 0.625 0 -0 0</pose>
+      <visual name="visual_0">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <box>
+            <size>3.5 0.050000000000000003 0.050000000000000003</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.74509800000000004 0.74509800000000004 0.72548999999999997 1</ambient>
+          <diffuse>0.74509800000000004 0.74509800000000004 0.72548999999999997 1</diffuse>
+          <specular>0 0 0 1</specular>
+        </material>
+      </visual>
+      <collision name="collision_0">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <box>
+            <size>3.5 0.050000000000000003 0.050000000000000003</size>
+          </box>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>1.0</mu>
+              <mu2>1.0</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+    </link>
+    <link name="l1_guard_west_south">
+      <pose>-2.9750000000000001 -2.3999999999999999 0.625 0 -0 0</pose>
+      <visual name="visual_0">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <box>
+            <size>0.050000000000000003 1.2 0.050000000000000003</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.74509800000000004 0.74509800000000004 0.72548999999999997 1</ambient>
+          <diffuse>0.74509800000000004 0.74509800000000004 0.72548999999999997 1</diffuse>
+          <specular>0 0 0 1</specular>
+        </material>
+      </visual>
+      <collision name="collision_0">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <box>
+            <size>0.050000000000000003 1.2 0.050000000000000003</size>
+          </box>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>1.0</mu>
+              <mu2>1.0</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+    </link>
+    <link name="l1_guard_west_north">
+      <pose>-2.9750000000000001 1.1000000000000001 0.625 0 -0 0</pose>
+      <visual name="visual_0">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <box>
+            <size>0.050000000000000003 3.7999999999999998 0.050000000000000003</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.74509800000000004 0.74509800000000004 0.72548999999999997 1</ambient>
+          <diffuse>0.74509800000000004 0.74509800000000004 0.72548999999999997 1</diffuse>
+          <specular>0 0 0 1</specular>
+        </material>
+      </visual>
+      <collision name="collision_0">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <box>
+            <size>0.050000000000000003 3.7999999999999998 0.050000000000000003</size>
+          </box>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>1.0</mu>
+              <mu2>1.0</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+    </link>
+    <link name="divider_l1_mid">
+      <pose>0 0 0.625 0 -0 0</pose>
+      <visual name="visual_0">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <box>
+            <size>0.029999999999999999 4.4000000000000004 0.050000000000000003</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.39215699999999998 0.24313699999999999 0 1</ambient>
+          <diffuse>0.39215699999999998 0.24313699999999999 0 1</diffuse>
+          <specular>0 0 0 1</specular>
+        </material>
+      </visual>
+      <collision name="collision_0">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <box>
+            <size>0.029999999999999999 4.4000000000000004 0.050000000000000003</size>
+          </box>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>1.0</mu>
+              <mu2>1.0</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+    </link>
+    <link name="transfer_base">
+      <pose>-3.5 -1.3 0.29999999999999999 0 -0 0</pose>
+      <visual name="visual_0">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <box>
+            <size>1 1 0.59999999999999998</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.50980400000000003 0.70588200000000001 0.78431399999999996 1</ambient>
+          <diffuse>0.50980400000000003 0.70588200000000001 0.78431399999999996 1</diffuse>
+          <specular>0 0 0 1</specular>
+        </material>
+      </visual>
+      <collision name="collision_0">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <box>
+            <size>1 1 0.59999999999999998</size>
+          </box>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>1.0</mu>
+              <mu2>1.0</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+    </link>
+    <link name="transfer">
+      <pose>-3.5 -1.3 0.60399999999999998 0 -0 0</pose>
+      <visual name="visual_0">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <box>
+            <size>1 1 0.0080000000000000002</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.235294 0.66666700000000001 0.96078399999999997 1</ambient>
+          <diffuse>0.235294 0.66666700000000001 0.96078399999999997 1</diffuse>
+          <specular>0 0 0 1</specular>
+        </material>
+      </visual>
+      <collision name="collision_0">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <box>
+            <size>1 1 0.0080000000000000002</size>
+          </box>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>1.0</mu>
+              <mu2>1.0</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+    </link>
+    <link name="l1_retry">
+      <pose>-1.8300000000000001 2.6000000000000001 0.60799999999999998 0 -0 0</pose>
+      <visual name="visual_0">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <box>
+            <size>0.69999999999999996 0.69999999999999996 0.0070000000000000001</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.196078 0 1 1</ambient>
+          <diffuse>0.196078 0 1 1</diffuse>
+          <specular>0 0 0 1</specular>
+        </material>
+      </visual>
+      <collision name="collision_0">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <box>
+            <size>0.69999999999999996 0.69999999999999996 0.0070000000000000001</size>
+          </box>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>1.0</mu>
+              <mu2>1.0</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+    </link>
+    <link name="l1_spot_team_1">
+      <pose>-2.7000000000000002 2.7000000000000002 0.60799999999999998 0 -0 0</pose>
+      <visual name="visual_0">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <box>
+            <size>0.5 0.5 0.0070000000000000001</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.156863 0.39215699999999998 0.196078 1</ambient>
+          <diffuse>0.156863 0.39215699999999998 0.196078 1</diffuse>
+          <specular>0 0 0 1</specular>
+        </material>
+      </visual>
+      <collision name="collision_0">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <box>
+            <size>0.5 0.5 0.0070000000000000001</size>
+          </box>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>1.0</mu>
+              <mu2>1.0</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+    </link>
+    <link name="l1_spot_team_2">
+      <pose>-2.7000000000000002 -2.7000000000000002 0.60799999999999998 0 -0 0</pose>
+      <visual name="visual_0">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <box>
+            <size>0.5 0.5 0.0070000000000000001</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.156863 0.39215699999999998 0.196078 1</ambient>
+          <diffuse>0.156863 0.39215699999999998 0.196078 1</diffuse>
+          <specular>0 0 0 1</specular>
+        </material>
+      </visual>
+      <collision name="collision_0">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <box>
+            <size>0.5 0.5 0.0070000000000000001</size>
+          </box>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>1.0</mu>
+              <mu2>1.0</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+    </link>
+    <link name="l1_share_pad_north">
+      <pose>0 2.5750000000000002 0.60499999999999998 0 -0 0</pose>
+      <visual name="visual_0">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <box>
+            <size>1 0.75 0.0070000000000000001</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.96078399999999997 0.94117600000000001 0.78431399999999996 1</ambient>
+          <diffuse>0.96078399999999997 0.94117600000000001 0.78431399999999996 1</diffuse>
+          <specular>0 0 0 1</specular>
+        </material>
+      </visual>
+      <collision name="collision_0">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <box>
+            <size>1 0.75 0.0070000000000000001</size>
+          </box>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>1.0</mu>
+              <mu2>1.0</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+    </link>
+    <link name="l1_share_spot_north">
+      <pose>0 2.7000000000000002 0.60799999999999998 0 -0 0</pose>
+      <visual name="visual_0">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <box>
+            <size>0.5 0.5 0.0080000000000000002</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.156863 0.39215699999999998 0.196078 1</ambient>
+          <diffuse>0.156863 0.39215699999999998 0.196078 1</diffuse>
+          <specular>0 0 0 1</specular>
+        </material>
+      </visual>
+      <collision name="collision_0">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <box>
+            <size>0.5 0.5 0.0080000000000000002</size>
+          </box>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>1.0</mu>
+              <mu2>1.0</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+    </link>
+    <link name="l1_share_pad_south">
+      <pose>0 -2.5750000000000002 0.60499999999999998 0 -0 0</pose>
+      <visual name="visual_0">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <box>
+            <size>1 0.75 0.0070000000000000001</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.96078399999999997 0.94117600000000001 0.78431399999999996 1</ambient>
+          <diffuse>0.96078399999999997 0.94117600000000001 0.78431399999999996 1</diffuse>
+          <specular>0 0 0 1</specular>
+        </material>
+      </visual>
+      <collision name="collision_0">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <box>
+            <size>1 0.75 0.0070000000000000001</size>
+          </box>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>1.0</mu>
+              <mu2>1.0</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+    </link>
+    <link name="l1_share_spot_south">
+      <pose>0 -2.7000000000000002 0.60799999999999998 0 -0 0</pose>
+      <visual name="visual_0">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <box>
+            <size>0.5 0.5 0.0080000000000000002</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.156863 0.39215699999999998 0.196078 1</ambient>
+          <diffuse>0.156863 0.39215699999999998 0.196078 1</diffuse>
+          <specular>0 0 0 1</specular>
+        </material>
+      </visual>
+      <collision name="collision_0">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <box>
+            <size>0.5 0.5 0.0080000000000000002</size>
+          </box>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>1.0</mu>
+              <mu2>1.0</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+    </link>
+    <link name="l2_body">
+      <pose>0 0 0.75 0 -0 0</pose>
+      <visual name="visual_0">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <box>
+            <size>3 3 0.29999999999999999</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.74509800000000004 0.74509800000000004 0.72548999999999997 1</ambient>
+          <diffuse>0.74509800000000004 0.74509800000000004 0.72548999999999997 1</diffuse>
+          <specular>0 0 0 1</specular>
+        </material>
+      </visual>
+      <collision name="collision_0">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <box>
+            <size>3 3 0.29999999999999999</size>
+          </box>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>1.0</mu>
+              <mu2>1.0</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+    </link>
+    <link name="l2_top">
+      <pose>0 0 0.90300000000000002 0 -0 0</pose>
+      <visual name="visual_0">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <box>
+            <size>3 3 0.0060000000000000001</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.74509800000000004 0.74509800000000004 0.72548999999999997 1</ambient>
+          <diffuse>0.74509800000000004 0.74509800000000004 0.72548999999999997 1</diffuse>
+          <specular>0 0 0 1</specular>
+        </material>
+      </visual>
+      <collision name="collision_0">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <box>
+            <size>3 3 0.0060000000000000001</size>
+          </box>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>1.0</mu>
+              <mu2>1.0</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+    </link>
+    <link name="l2_spot_1">
+      <pose>-1.25 -1.25 0.90700000000000003 0 -0 0</pose>
+      <visual name="visual_0">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <box>
+            <size>0.5 0.5 0.0070000000000000001</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.156863 0.39215699999999998 0.196078 1</ambient>
+          <diffuse>0.156863 0.39215699999999998 0.196078 1</diffuse>
+          <specular>0 0 0 1</specular>
+        </material>
+      </visual>
+      <collision name="collision_0">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <box>
+            <size>0.5 0.5 0.0070000000000000001</size>
+          </box>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>1.0</mu>
+              <mu2>1.0</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+    </link>
+    <link name="l2_spot_2">
+      <pose>1.25 1.25 0.90700000000000003 0 -0 0</pose>
+      <visual name="visual_0">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <box>
+            <size>0.5 0.5 0.0070000000000000001</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.156863 0.39215699999999998 0.196078 1</ambient>
+          <diffuse>0.156863 0.39215699999999998 0.196078 1</diffuse>
+          <specular>0 0 0 1</specular>
+        </material>
+      </visual>
+      <collision name="collision_0">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <box>
+            <size>0.5 0.5 0.0070000000000000001</size>
+          </box>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>1.0</mu>
+              <mu2>1.0</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+    </link>
+    <link name="l2_spot_3">
+      <pose>-1.25 1.25 0.90700000000000003 0 -0 0</pose>
+      <visual name="visual_0">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <box>
+            <size>0.5 0.5 0.0070000000000000001</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.156863 0.39215699999999998 0.196078 1</ambient>
+          <diffuse>0.156863 0.39215699999999998 0.196078 1</diffuse>
+          <specular>0 0 0 1</specular>
+        </material>
+      </visual>
+      <collision name="collision_0">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <box>
+            <size>0.5 0.5 0.0070000000000000001</size>
+          </box>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>1.0</mu>
+              <mu2>1.0</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+    </link>
+    <link name="l2_spot_4">
+      <pose>1.25 -1.25 0.90700000000000003 0 -0 0</pose>
+      <visual name="visual_0">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <box>
+            <size>0.5 0.5 0.0070000000000000001</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.156863 0.39215699999999998 0.196078 1</ambient>
+          <diffuse>0.156863 0.39215699999999998 0.196078 1</diffuse>
+          <specular>0 0 0 1</specular>
+        </material>
+      </visual>
+      <collision name="collision_0">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <box>
+            <size>0.5 0.5 0.0070000000000000001</size>
+          </box>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>1.0</mu>
+              <mu2>1.0</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+    </link>
+    <link name="central_pillar">
+      <pose>0 0 1.25 0 -0 0</pose>
+      <visual name="visual_0">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.13500000000000001</radius>
+            <length>0.70000000000000007</length>
+          </cylinder>
+        </geometry>
+        <material>
+          <ambient>0.39215699999999998 0.24313699999999999 0 1</ambient>
+          <diffuse>0.39215699999999998 0.24313699999999999 0 1</diffuse>
+          <specular>0 0 0 1</specular>
+        </material>
+      </visual>
+      <collision name="collision_0">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.13500000000000001</radius>
+            <length>0.70000000000000007</length>
+          </cylinder>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>1.0</mu>
+              <mu2>1.0</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+    </link>
+    <link name="central_dish">
+      <pose>0 0 1.6499999999999999 0 -0 0</pose>
+      <visual name="visual_0">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://rc27_l1_blue_v3/meshes/central_cup.dae</uri>
+            <scale>1 1 1</scale>
+          </mesh>
+        </geometry>
+        <material>
+          <ambient>0.39215699999999998 0.24313699999999999 0 1</ambient>
+          <diffuse>0.39215699999999998 0.24313699999999999 0 1</diffuse>
+          <specular>0 0 0 1</specular>
+        </material>
+      </visual>
+      <collision name="collision_0">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://rc27_l1_blue_v3/meshes/central_cup.dae</uri>
+            <scale>1 1 1</scale>
+          </mesh>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>1.0</mu>
+              <mu2>1.0</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+    </link>
+    <link name="l1_body_team">
+      <pose>-1.5 0 0.56999999999999995 0 -0 0</pose>
+      <visual name="visual_0">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <box>
+            <size>3 6 0.059999999999999998</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.74509800000000004 0.74509800000000004 0.72548999999999997 1</ambient>
+          <diffuse>0.74509800000000004 0.74509800000000004 0.72548999999999997 1</diffuse>
+          <specular>0 0 0 1</specular>
+        </material>
+      </visual>
+      <collision name="collision_0">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <box>
+            <size>3 6 0.059999999999999998</size>
+          </box>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>1.0</mu>
+              <mu2>1.0</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+    </link>
+    <link name="l1_body_l2_right">
+      <pose>0.75 0 0.56999999999999995 0 -0 0</pose>
+      <visual name="visual_0">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <box>
+            <size>1.5 3 0.059999999999999998</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.74509800000000004 0.74509800000000004 0.72548999999999997 1</ambient>
+          <diffuse>0.74509800000000004 0.74509800000000004 0.72548999999999997 1</diffuse>
+          <specular>0 0 0 1</specular>
+        </material>
+      </visual>
+      <collision name="collision_0">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <box>
+            <size>1.5 3 0.059999999999999998</size>
+          </box>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>1.0</mu>
+              <mu2>1.0</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+    </link>
+    <link name="l1_body_public_extension_0">
+      <pose>0.25 2.6000000000000001 0.56999999999999995 0 -0 0</pose>
+      <visual name="visual_0">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <box>
+            <size>0.5 0.80000000000000004 0.059999999999999998</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.74509800000000004 0.74509800000000004 0.72548999999999997 1</ambient>
+          <diffuse>0.74509800000000004 0.74509800000000004 0.72548999999999997 1</diffuse>
+          <specular>0 0 0 1</specular>
+        </material>
+      </visual>
+      <collision name="collision_0">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <box>
+            <size>0.5 0.80000000000000004 0.059999999999999998</size>
+          </box>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>1.0</mu>
+              <mu2>1.0</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+    </link>
+    <link name="l1_body_public_extension_1">
+      <pose>0.25 -2.6000000000000001 0.56999999999999995 0 -0 0</pose>
+      <visual name="visual_0">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <box>
+            <size>0.5 0.80000000000000004 0.059999999999999998</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.74509800000000004 0.74509800000000004 0.72548999999999997 1</ambient>
+          <diffuse>0.74509800000000004 0.74509800000000004 0.72548999999999997 1</diffuse>
+          <specular>0 0 0 1</specular>
+        </material>
+      </visual>
+      <collision name="collision_0">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <box>
+            <size>0.5 0.80000000000000004 0.059999999999999998</size>
+          </box>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>1.0</mu>
+              <mu2>1.0</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+    </link>
+    <link name="l1_share_pad_north_underlay">
+      <pose>0.25 2.5750000000000002 0.60299999999999998 0 -0 0</pose>
+      <visual name="visual_0">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <box>
+            <size>0.5 0.75 0.0060000000000000001</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.96078399999999997 0.94117600000000001 0.78431399999999996 1</ambient>
+          <diffuse>0.96078399999999997 0.94117600000000001 0.78431399999999996 1</diffuse>
+          <specular>0 0 0 1</specular>
+        </material>
+      </visual>
+      <collision name="collision_0">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <box>
+            <size>0.5 0.75 0.0060000000000000001</size>
+          </box>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>1.0</mu>
+              <mu2>1.0</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+    </link>
+    <link name="l1_share_pad_south_underlay">
+      <pose>0.25 -2.5750000000000002 0.60299999999999998 0 -0 0</pose>
+      <visual name="visual_0">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <box>
+            <size>0.5 0.75 0.0060000000000000001</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.96078399999999997 0.94117600000000001 0.78431399999999996 1</ambient>
+          <diffuse>0.96078399999999997 0.94117600000000001 0.78431399999999996 1</diffuse>
+          <specular>0 0 0 1</specular>
+        </material>
+      </visual>
+      <collision name="collision_0">
+        <pose>0 0 0 0 -0 0</pose>
+        <geometry>
+          <box>
+            <size>0.5 0.75 0.0060000000000000001</size>
+          </box>
+        </geometry>
+        <surface>
+          <friction>
+            <ode>
+              <mu>1.0</mu>
+              <mu2>1.0</mu2>
+            </ode>
+          </friction>
+        </surface>
+      </collision>
+    </link>
+  </model>
+</sdf>

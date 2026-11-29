@@ -1,0 +1,75 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Class: ''
+  Global Options:
+    Background Color: 29; 34; 39
+    Fixed Frame: world
+    Frame Rate: 30
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Enabled: true
+      Name: 场地网格
+      Cell Size: 0.5
+      Plane Cell Count: 20
+      Alpha: 0.25
+    - Class: rviz_default_plugins/RobotModel
+      Name: 红方 V3 场地
+      Enabled: true
+      Visual Enabled: true
+      Alpha: 0.8
+      Description Source: Topic
+      Description Topic:
+        Value: /rc27_l1_red_v3/robot_description
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+        Depth: 1
+    - Class: rviz_default_plugins/PointCloud2
+      Enabled: true
+      Name: Gazebo 原始点云
+      Topic:
+        Value: /sep_sim/cloud_raw
+        Reliability Policy: Best Effort
+        Durability Policy: Volatile
+        Depth: 5
+      Position Transformer: XYZ
+      Color Transformer: FlatColor
+      Color: 70; 224; 235
+      Size (Pixels): 2
+      Style: Points
+    - Class: rviz_default_plugins/Image
+      Enabled: false
+      Name: 仿真 RGB
+      Topic:
+        Value: /parked_sim_camera/parked_rgb/image_raw
+        Reliability Policy: Best Effort
+        Durability Policy: Volatile
+        Depth: 2
+    - Class: rviz_default_plugins/TF
+      Enabled: true
+      Name: 车身真值和交接区参考轴
+      Frame Timeout: 15
+      Marker Scale: 0.22
+      Show Arrows: true
+      Show Axes: true
+      Show Names: true
+      Frames:
+        All Enabled: false
+        base_link: {Value: true}
+        lidar: {Value: true}
+        key_handover: {Value: true}
+  Tools:
+    - Class: rviz_default_plugins/Interact
+    - Class: rviz_default_plugins/MoveCamera
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 5.5
+      Focal Point: {X: -2.5, Y: -0.75, Z: 0.55}
+      Pitch: 0.95
+      Yaw: 2.6
+      Target Frame: <Fixed Frame>
+Window Geometry:
+  Width: 1000
+  Height: 760

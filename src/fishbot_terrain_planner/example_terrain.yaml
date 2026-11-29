@@ -1,0 +1,7 @@
+# 合成平面与坡道样例。bounds 为 [xmin, xmax, ymin, ymax]，单位 m。
+# plane 为 [a, b, c]，地表高度 z = a*x + b*y + c，单位 m。
+surfaces:
+  - bounds: [-1.0, 1.0, -1.0, 1.0]
+    plane: [0.0, 0.0, 0.0]
+  - bounds: [1.0, 2.0, -1.0, 1.0]
+    plane: [0.2, 0.0, -0.2]

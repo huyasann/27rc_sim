@@ -1,0 +1,496 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="rc27_l1_blue_v3">
+  <material name="红方地面">
+    <color rgba="0.941176 0.823529 0.823529 1.0" />
+  </material>
+  <material name="蓝方地面">
+    <color rgba="0.666667 0.823529 0.901961 1.0" />
+  </material>
+  <material name="共享区米黄">
+    <color rgba="0.960784 0.941176 0.784314 1.0" />
+  </material>
+  <material name="启动重试红">
+    <color rgba="0.874510 0.133333 0.133333 1.0" />
+  </material>
+  <material name="启动重试蓝">
+    <color rgba="0.196078 0.000000 1.000000 1.0" />
+  </material>
+  <material name="柱身棕">
+    <color rgba="0.392157 0.243137 0.000000 1.0" />
+  </material>
+  <material name="红方台面橙粉">
+    <color rgba="0.921569 0.705882 0.627451 1.0" />
+  </material>
+  <material name="蓝方台面青蓝">
+    <color rgba="0.588235 0.843137 0.862745 1.0" />
+  </material>
+  <material name="红方斜坡">
+    <color rgba="0.784314 0.588235 0.549020 1.0" />
+  </material>
+  <material name="蓝方斜坡">
+    <color rgba="0.509804 0.705882 0.784314 1.0" />
+  </material>
+  <material name="建塔位绿">
+    <color rgba="0.156863 0.392157 0.196078 1.0" />
+  </material>
+  <material name="红方交接橙">
+    <color rgba="0.960784 0.666667 0.235294 1.0" />
+  </material>
+  <material name="蓝方交接蓝">
+    <color rgba="0.235294 0.666667 0.960784 1.0" />
+  </material>
+  <material name="护栏灰">
+    <color rgba="0.745098 0.745098 0.725490 1.0" />
+  </material>
+  <material name="秘宝金">
+    <color rgba="0.854902 0.647059 0.125490 1.0" />
+  </material>
+  <material name="天空块红">
+    <color rgba="0.874510 0.133333 0.133333 1.0" />
+  </material>
+  <material name="天空块蓝">
+    <color rgba="0.196078 0.000000 1.000000 1.0" />
+  </material>
+  <material name="天空块纸板">
+    <color rgba="0.78 0.78 0.78 1.0" />
+  </material>
+  <material name="棋盘格浅">
+    <color rgba="0.960784 0.941176 0.784314 1.0" />
+  </material>
+  <material name="棋盘格深">
+    <color rgba="0.960784 0.941176 0.784314 1.0" />
+  </material>
+  <material name="棋盘中心棕">
+    <color rgba="0.647059 0.392157 0.000000 1.0" />
+  </material>
+  <link name="field" />
+  <link name="l1_top_team">
+    <visual>
+      <geometry>
+        <box size="3.0 6.0 0.006" />
+      </geometry>
+      <material name="蓝方台面青蓝" />
+    </visual>
+  </link>
+  <joint name="l1_top_team_joint" type="fixed">
+    <parent link="field" />
+    <child link="l1_top_team" />
+    <origin xyz="-1.5 0 0.603" />
+  </joint>
+  <link name="l1_sidewall_north">
+    <visual>
+      <geometry>
+        <box size="3.5 0.05 0.6" />
+      </geometry>
+      <material name="护栏灰" />
+    </visual>
+  </link>
+  <joint name="l1_sidewall_north_joint" type="fixed">
+    <parent link="field" />
+    <child link="l1_sidewall_north" />
+    <origin xyz="-1.25 2.975 0.3" />
+  </joint>
+  <link name="l1_sidewall_south">
+    <visual>
+      <geometry>
+        <box size="3.5 0.05 0.6" />
+      </geometry>
+      <material name="护栏灰" />
+    </visual>
+  </link>
+  <joint name="l1_sidewall_south_joint" type="fixed">
+    <parent link="field" />
+    <child link="l1_sidewall_south" />
+    <origin xyz="-1.25 -2.975 0.3" />
+  </joint>
+  <link name="l1_sidewall_west_south">
+    <visual>
+      <geometry>
+        <box size="0.05 1.2 0.6" />
+      </geometry>
+      <material name="护栏灰" />
+    </visual>
+  </link>
+  <joint name="l1_sidewall_west_south_joint" type="fixed">
+    <parent link="field" />
+    <child link="l1_sidewall_west_south" />
+    <origin xyz="-2.975 -2.4 0.3" />
+  </joint>
+  <link name="l1_sidewall_west_north">
+    <visual>
+      <geometry>
+        <box size="0.05 3.8 0.6" />
+      </geometry>
+      <material name="护栏灰" />
+    </visual>
+  </link>
+  <joint name="l1_sidewall_west_north_joint" type="fixed">
+    <parent link="field" />
+    <child link="l1_sidewall_west_north" />
+    <origin xyz="-2.975 1.1 0.3" />
+  </joint>
+  <link name="l1_guard_north">
+    <visual>
+      <geometry>
+        <box size="3.5 0.05 0.05" />
+      </geometry>
+      <material name="护栏灰" />
+    </visual>
+  </link>
+  <joint name="l1_guard_north_joint" type="fixed">
+    <parent link="field" />
+    <child link="l1_guard_north" />
+    <origin xyz="-1.25 2.975 0.625" />
+  </joint>
+  <link name="l1_guard_south">
+    <visual>
+      <geometry>
+        <box size="3.5 0.05 0.05" />
+      </geometry>
+      <material name="护栏灰" />
+    </visual>
+  </link>
+  <joint name="l1_guard_south_joint" type="fixed">
+    <parent link="field" />
+    <child link="l1_guard_south" />
+    <origin xyz="-1.25 -2.975 0.625" />
+  </joint>
+  <link name="l1_guard_west_south">
+    <visual>
+      <geometry>
+        <box size="0.05 1.2 0.05" />
+      </geometry>
+      <material name="护栏灰" />
+    </visual>
+  </link>
+  <joint name="l1_guard_west_south_joint" type="fixed">
+    <parent link="field" />
+    <child link="l1_guard_west_south" />
+    <origin xyz="-2.975 -2.4 0.625" />
+  </joint>
+  <link name="l1_guard_west_north">
+    <visual>
+      <geometry>
+        <box size="0.05 3.8 0.05" />
+      </geometry>
+      <material name="护栏灰" />
+    </visual>
+  </link>
+  <joint name="l1_guard_west_north_joint" type="fixed">
+    <parent link="field" />
+    <child link="l1_guard_west_north" />
+    <origin xyz="-2.975 1.1 0.625" />
+  </joint>
+  <link name="divider_l1_mid">
+    <visual>
+      <geometry>
+        <box size="0.03 4.4 0.05" />
+      </geometry>
+      <material name="柱身棕" />
+    </visual>
+  </link>
+  <joint name="divider_l1_mid_joint" type="fixed">
+    <parent link="field" />
+    <child link="divider_l1_mid" />
+    <origin xyz="0 0 0.625" />
+  </joint>
+  <link name="transfer_base">
+    <visual>
+      <geometry>
+        <box size="1.0 1.0 0.6" />
+      </geometry>
+      <material name="蓝方斜坡" />
+    </visual>
+  </link>
+  <joint name="transfer_base_joint" type="fixed">
+    <parent link="field" />
+    <child link="transfer_base" />
+    <origin xyz="-3.5 -1.3 0.30" />
+  </joint>
+  <link name="transfer">
+    <visual>
+      <geometry>
+        <box size="1.0 1.0 0.008" />
+      </geometry>
+      <material name="蓝方交接蓝" />
+    </visual>
+  </link>
+  <joint name="transfer_joint" type="fixed">
+    <parent link="field" />
+    <child link="transfer" />
+    <origin xyz="-3.5 -1.3 0.604" />
+  </joint>
+  <link name="l1_retry">
+    <visual>
+      <geometry>
+        <box size="0.7 0.7 0.007" />
+      </geometry>
+      <material name="启动重试蓝" />
+    </visual>
+  </link>
+  <joint name="l1_retry_joint" type="fixed">
+    <parent link="field" />
+    <child link="l1_retry" />
+    <origin xyz="-1.83 2.6 0.608" />
+  </joint>
+  <link name="l1_spot_team_1">
+    <visual>
+      <geometry>
+        <box size="0.5 0.5 0.007" />
+      </geometry>
+      <material name="建塔位绿" />
+    </visual>
+  </link>
+  <joint name="l1_spot_team_1_joint" type="fixed">
+    <parent link="field" />
+    <child link="l1_spot_team_1" />
+    <origin xyz="-2.7 2.7 0.608" />
+  </joint>
+  <link name="l1_spot_team_2">
+    <visual>
+      <geometry>
+        <box size="0.5 0.5 0.007" />
+      </geometry>
+      <material name="建塔位绿" />
+    </visual>
+  </link>
+  <joint name="l1_spot_team_2_joint" type="fixed">
+    <parent link="field" />
+    <child link="l1_spot_team_2" />
+    <origin xyz="-2.7 -2.7 0.608" />
+  </joint>
+  <link name="l1_share_pad_north">
+    <visual>
+      <geometry>
+        <box size="1.0 0.75 0.007" />
+      </geometry>
+      <material name="共享区米黄" />
+    </visual>
+  </link>
+  <joint name="l1_share_pad_north_joint" type="fixed">
+    <parent link="field" />
+    <child link="l1_share_pad_north" />
+    <origin xyz="0 2.575 0.605" />
+  </joint>
+  <link name="l1_share_spot_north">
+    <visual>
+      <geometry>
+        <box size="0.5 0.5 0.008" />
+      </geometry>
+      <material name="建塔位绿" />
+    </visual>
+  </link>
+  <joint name="l1_share_spot_north_joint" type="fixed">
+    <parent link="field" />
+    <child link="l1_share_spot_north" />
+    <origin xyz="0 2.7 0.608" />
+  </joint>
+  <link name="l1_share_pad_south">
+    <visual>
+      <geometry>
+        <box size="1.0 0.75 0.007" />
+      </geometry>
+      <material name="共享区米黄" />
+    </visual>
+  </link>
+  <joint name="l1_share_pad_south_joint" type="fixed">
+    <parent link="field" />
+    <child link="l1_share_pad_south" />
+    <origin xyz="0 -2.575 0.605" />
+  </joint>
+  <link name="l1_share_spot_south">
+    <visual>
+      <geometry>
+        <box size="0.5 0.5 0.008" />
+      </geometry>
+      <material name="建塔位绿" />
+    </visual>
+  </link>
+  <joint name="l1_share_spot_south_joint" type="fixed">
+    <parent link="field" />
+    <child link="l1_share_spot_south" />
+    <origin xyz="0 -2.7 0.608" />
+  </joint>
+  <link name="l2_body">
+    <visual>
+      <geometry>
+        <box size="3.0 3.0 0.3" />
+      </geometry>
+      <material name="护栏灰" />
+    </visual>
+  </link>
+  <joint name="l2_body_joint" type="fixed">
+    <parent link="field" />
+    <child link="l2_body" />
+    <origin xyz="0 0 0.75" />
+  </joint>
+  <link name="l2_top">
+    <visual>
+      <geometry>
+        <box size="3.0 3.0 0.006" />
+      </geometry>
+      <material name="护栏灰" />
+    </visual>
+  </link>
+  <joint name="l2_top_joint" type="fixed">
+    <parent link="field" />
+    <child link="l2_top" />
+    <origin xyz="0 0 0.903" />
+  </joint>
+  <link name="l2_spot_1">
+    <visual>
+      <geometry>
+        <box size="0.5 0.5 0.007" />
+      </geometry>
+      <material name="建塔位绿" />
+    </visual>
+  </link>
+  <joint name="l2_spot_1_joint" type="fixed">
+    <parent link="field" />
+    <child link="l2_spot_1" />
+    <origin xyz="-1.25 -1.25 0.907" />
+  </joint>
+  <link name="l2_spot_2">
+    <visual>
+      <geometry>
+        <box size="0.5 0.5 0.007" />
+      </geometry>
+      <material name="建塔位绿" />
+    </visual>
+  </link>
+  <joint name="l2_spot_2_joint" type="fixed">
+    <parent link="field" />
+    <child link="l2_spot_2" />
+    <origin xyz="1.25 1.25 0.907" />
+  </joint>
+  <link name="l2_spot_3">
+    <visual>
+      <geometry>
+        <box size="0.5 0.5 0.007" />
+      </geometry>
+      <material name="建塔位绿" />
+    </visual>
+  </link>
+  <joint name="l2_spot_3_joint" type="fixed">
+    <parent link="field" />
+    <child link="l2_spot_3" />
+    <origin xyz="-1.25 1.25 0.907" />
+  </joint>
+  <link name="l2_spot_4">
+    <visual>
+      <geometry>
+        <box size="0.5 0.5 0.007" />
+      </geometry>
+      <material name="建塔位绿" />
+    </visual>
+  </link>
+  <joint name="l2_spot_4_joint" type="fixed">
+    <parent link="field" />
+    <child link="l2_spot_4" />
+    <origin xyz="1.25 -1.25 0.907" />
+  </joint>
+  <link name="central_pillar">
+    <visual>
+      <geometry>
+        <cylinder radius="0.135" length="0.7000000000000001" />
+      </geometry>
+      <material name="柱身棕" />
+    </visual>
+  </link>
+  <joint name="central_pillar_joint" type="fixed">
+    <parent link="field" />
+    <child link="central_pillar" />
+    <origin xyz="0 0 1.25" />
+  </joint>
+  <link name="central_dish">
+    <visual>
+      <geometry>
+        <mesh filename="package://rc27_l1_blue_v3/models/rc27_l1_blue_v3/meshes/central_cup.dae" />
+      </geometry>
+      <material name="柱身棕" />
+    </visual>
+  </link>
+  <joint name="central_dish_joint" type="fixed">
+    <parent link="field" />
+    <child link="central_dish" />
+    <origin xyz="0 0 1.65" />
+  </joint>
+  <link name="l1_body_team">
+    <visual>
+      <geometry>
+        <box size="3 6 0.06" />
+      </geometry>
+      <material name="护栏灰" />
+    </visual>
+  </link>
+  <joint name="l1_body_team_joint" type="fixed">
+    <parent link="field" />
+    <child link="l1_body_team" />
+    <origin xyz="-1.5 0 0.57" />
+  </joint>
+  <link name="l1_body_l2_right">
+    <visual>
+      <geometry>
+        <box size="1.5 3 0.06" />
+      </geometry>
+      <material name="护栏灰" />
+    </visual>
+  </link>
+  <joint name="l1_body_l2_right_joint" type="fixed">
+    <parent link="field" />
+    <child link="l1_body_l2_right" />
+    <origin xyz="0.75 0 0.57" />
+  </joint>
+  <link name="l1_body_public_extension_0">
+    <visual>
+      <geometry>
+        <box size="0.5 0.8 0.06" />
+      </geometry>
+      <material name="护栏灰" />
+    </visual>
+  </link>
+  <joint name="l1_body_public_extension_0_joint" type="fixed">
+    <parent link="field" />
+    <child link="l1_body_public_extension_0" />
+    <origin xyz="0.25 2.6 0.57" />
+  </joint>
+  <link name="l1_body_public_extension_1">
+    <visual>
+      <geometry>
+        <box size="0.5 0.8 0.06" />
+      </geometry>
+      <material name="护栏灰" />
+    </visual>
+  </link>
+  <joint name="l1_body_public_extension_1_joint" type="fixed">
+    <parent link="field" />
+    <child link="l1_body_public_extension_1" />
+    <origin xyz="0.25 -2.6 0.57" />
+  </joint>
+  <link name="l1_share_pad_north_underlay">
+    <visual>
+      <geometry>
+        <box size="0.5 0.75 0.006" />
+      </geometry>
+      <material name="共享区米黄" />
+    </visual>
+  </link>
+  <joint name="l1_share_pad_north_underlay_joint" type="fixed">
+    <parent link="field" />
+    <child link="l1_share_pad_north_underlay" />
+    <origin xyz="0.25 2.575 0.603" />
+  </joint>
+  <link name="l1_share_pad_south_underlay">
+    <visual>
+      <geometry>
+        <box size="0.5 0.75 0.006" />
+      </geometry>
+      <material name="共享区米黄" />
+    </visual>
+  </link>
+  <joint name="l1_share_pad_south_underlay_joint" type="fixed">
+    <parent link="field" />
+    <child link="l1_share_pad_south_underlay" />
+    <origin xyz="0.25 -2.575 0.603" />
+  </joint>
+</robot>

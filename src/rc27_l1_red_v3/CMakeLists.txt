@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.8)
+project(rc27_l1_red_v3)
+find_package(ament_cmake REQUIRED)
+install(DIRECTORY launch models urdf worlds docs config DESTINATION share/${PROJECT_NAME})
+ament_package()

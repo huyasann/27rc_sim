@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>fishbot_terrain_planner</name><version>0.1.0</version>
+  <description>Navfn routes with known ground/ramp/L1 path heights.</description>
+  <maintainer email="huya@example.com">huya</maintainer><license>Apache-2.0</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>nav2_core</depend><depend>nav2_navfn_planner</depend>
+  <depend>nav2_util</depend><depend>pluginlib</depend>
+  <depend>rclcpp</depend><depend>rclcpp_lifecycle</depend>
+  <depend>nav_msgs</depend><depend>geometry_msgs</depend>
+  <depend>nav2_costmap_2d</depend><depend>tf2_ros</depend>
+  <depend>yaml-cpp</depend>
+  <export><build_type>ament_cmake</build_type></export>
+</package>

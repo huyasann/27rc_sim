@@ -1,0 +1,162 @@
+{
+  "package": "rc27_l1_red_v3",
+  "color": "red",
+  "source_sha256": "481642861a6d6aae884d4c5aa015c38b3df02841bfa32957253704389526deda",
+  "geometry_layout": "same_red_side_layout_no_mirror",
+  "public_l1_tower_zones": "both_complete",
+  "competition_ground": false,
+  "ramps": false,
+  "robot": false,
+  "field_frame": "field",
+  "port": 11414,
+  "landmarks": {
+    "retry_xy_m": [
+      -1.83,
+      2.6
+    ],
+    "handover_xy_m": [
+      -3.5,
+      -1.3
+    ]
+  },
+  "links": [
+    {
+      "name": "l1_top_team",
+      "source": "l1_top_red"
+    },
+    {
+      "name": "l1_sidewall_north",
+      "source": "l1_sidewall_north"
+    },
+    {
+      "name": "l1_sidewall_south",
+      "source": "l1_sidewall_south"
+    },
+    {
+      "name": "l1_sidewall_west_south",
+      "source": "l1_sidewall_west_south"
+    },
+    {
+      "name": "l1_sidewall_west_north",
+      "source": "l1_sidewall_west_north"
+    },
+    {
+      "name": "l1_guard_north",
+      "source": "l1_guard_north"
+    },
+    {
+      "name": "l1_guard_south",
+      "source": "l1_guard_south"
+    },
+    {
+      "name": "l1_guard_west_south",
+      "source": "l1_guard_west_south"
+    },
+    {
+      "name": "l1_guard_west_north",
+      "source": "l1_guard_west_north"
+    },
+    {
+      "name": "divider_l1_mid",
+      "source": "divider_l1_mid"
+    },
+    {
+      "name": "transfer_base",
+      "source": "transfer_red_base"
+    },
+    {
+      "name": "transfer",
+      "source": "transfer_red"
+    },
+    {
+      "name": "l1_retry",
+      "source": "l1_retry_red"
+    },
+    {
+      "name": "l1_spot_team_1",
+      "source": "l1_spot_r1"
+    },
+    {
+      "name": "l1_spot_team_2",
+      "source": "l1_spot_r2"
+    },
+    {
+      "name": "l1_share_pad_north",
+      "source": "l1_share_pad_north"
+    },
+    {
+      "name": "l1_share_spot_north",
+      "source": "l1_share_spot_north"
+    },
+    {
+      "name": "l1_share_pad_south",
+      "source": "l1_share_pad_south"
+    },
+    {
+      "name": "l1_share_spot_south",
+      "source": "l1_share_spot_south"
+    },
+    {
+      "name": "l2_body",
+      "source": "l2_body"
+    },
+    {
+      "name": "l2_top",
+      "source": "l2_top"
+    },
+    {
+      "name": "l2_spot_1",
+      "source": "l2_spot_1"
+    },
+    {
+      "name": "l2_spot_2",
+      "source": "l2_spot_2"
+    },
+    {
+      "name": "l2_spot_3",
+      "source": "l2_spot_3"
+    },
+    {
+      "name": "l2_spot_4",
+      "source": "l2_spot_4"
+    },
+    {
+      "name": "central_pillar",
+      "source": "central_pillar"
+    },
+    {
+      "name": "central_dish",
+      "source": "central_dish"
+    },
+    {
+      "name": "l1_body_team",
+      "source": "l1_body/support_union"
+    },
+    {
+      "name": "l1_body_l2_right",
+      "source": "l1_body/support_union"
+    },
+    {
+      "name": "l1_body_public_extension_0",
+      "source": "l1_body/support_union"
+    },
+    {
+      "name": "l1_body_public_extension_1",
+      "source": "l1_body/support_union"
+    },
+    {
+      "name": "l1_share_pad_north_underlay",
+      "source": "l1_body/support_union"
+    },
+    {
+      "name": "l1_share_pad_south_underlay",
+      "source": "l1_body/support_union"
+    }
+  ],
+  "notes": [
+    "未在切口添加新护栏",
+    "L2完整保留并补齐其正X侧下方承重板",
+    "保留原V3模型薄色面显示厚度，不宣称实测高程",
+    "没有L0比赛地板或背景物理平面"
+  ]
+}

@@ -1,0 +1,183 @@
+Panels:
+- Class: rviz_common/Displays
+  Name: Displays
+  Property Tree Widget:
+    Expanded: [/Global Options1, /Key field TFs1]
+    Splitter Ratio: 0.55
+  Tree Height: 1000
+Visualization Manager:
+  Class: ''
+  Displays:
+  - Class: rviz_default_plugins/Grid
+    Name: Field grid
+    Enabled: true
+    Cell Size: 0.5
+    Plane Cell Count: 20
+    Color: 90; 95; 105
+    Alpha: 0.25
+    Reference Frame: field
+    Value: true
+  - Class: rviz_default_plugins/RobotModel
+    Name: V3 field model
+    Enabled: true
+    Alpha: 0.85
+    Collision Enabled: false
+    Description Source: Topic
+    Description Topic:
+      Depth: 1
+      Durability Policy: Transient Local
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /rc27_l1_blue_v3/robot_description
+    Links:
+      All Links Enabled: true
+      Expand Joint Details: false
+      Expand Link Details: false
+      Expand Tree: false
+      Link Tree Style: Links in Alphabetic Order
+    TF Prefix: ''
+    Update Interval: 0
+    Value: true
+    Visual Enabled: true
+  - Class: rviz_default_plugins/TF
+    Name: Key field TFs
+    Enabled: true
+    Frame Timeout: 15
+    Frames:
+      All Enabled: false
+      field:
+        Value: false
+      l1_top_team:
+        Value: false
+      l1_sidewall_north:
+        Value: false
+      l1_sidewall_south:
+        Value: false
+      l1_sidewall_west_south:
+        Value: false
+      l1_sidewall_west_north:
+        Value: false
+      l1_guard_north:
+        Value: false
+      l1_guard_south:
+        Value: false
+      l1_guard_west_south:
+        Value: false
+      l1_guard_west_north:
+        Value: false
+      divider_l1_mid:
+        Value: false
+      transfer_base:
+        Value: false
+      transfer:
+        Value: false
+      l1_retry:
+        Value: false
+      l1_spot_team_1:
+        Value: false
+      l1_spot_team_2:
+        Value: false
+      l1_share_pad_north:
+        Value: false
+      l1_share_spot_north:
+        Value: false
+      l1_share_pad_south:
+        Value: false
+      l1_share_spot_south:
+        Value: false
+      l2_body:
+        Value: false
+      l2_top:
+        Value: false
+      l2_spot_1:
+        Value: false
+      l2_spot_2:
+        Value: false
+      l2_spot_3:
+        Value: false
+      l2_spot_4:
+        Value: false
+      central_pillar:
+        Value: false
+      central_dish:
+        Value: false
+      l1_body_team:
+        Value: false
+      l1_body_l2_right:
+        Value: false
+      l1_body_public_extension_0:
+        Value: false
+      l1_body_public_extension_1:
+        Value: false
+      l1_share_pad_north_underlay:
+        Value: false
+      l1_share_pad_south_underlay:
+        Value: false
+      key_retry:
+        Value: true
+      key_handover:
+        Value: true
+      key_l1_team_tower_1:
+        Value: true
+      key_l1_team_tower_2:
+        Value: true
+      key_l1_public_north:
+        Value: true
+      key_l1_public_south:
+        Value: true
+      key_l2_tower_1:
+        Value: true
+      key_l2_tower_2:
+        Value: true
+      key_l2_tower_3:
+        Value: true
+      key_l2_tower_4:
+        Value: true
+      key_l2_center:
+        Value: true
+      key_central_cup:
+        Value: true
+    Marker Scale: 3.0
+    Show Arrows: false
+    Show Axes: true
+    Show Names: true
+    Update Interval: 0
+    Value: true
+  Global Options:
+    Background Color: 32; 36; 43
+    Fixed Frame: field
+    Frame Rate: 30
+  Name: root
+  Tools:
+  - Class: rviz_default_plugins/Interact
+  - Class: rviz_default_plugins/MoveCamera
+  - Class: rviz_default_plugins/Select
+  Value: true
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 8
+      Enable Stereo Rendering:
+        Stereo Eye Separation: 0.06
+        Stereo Focal Distance: 1
+        Swap Stereo Eyes: false
+        Value: false
+      Focal Point:
+        X: -0.75
+        Y: 0
+        Z: 0.6
+      Focal Shape Fixed Size: true
+      Focal Shape Size: 0.05
+      Invert Z Axis: false
+      Name: Current View
+      Near Clip Distance: 0.01
+      Pitch: 1.35
+      Target Frame: <Fixed Frame>
+      Value: Orbit (rviz)
+      Yaw: -1.2
+    Saved: ~
+Window Geometry:
+  Width: 1500
+  Height: 1000
+  X: 130
+  Y: 90

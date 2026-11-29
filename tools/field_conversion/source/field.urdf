@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<robot name="synthetic_platform">
+  <material name="platform"><color rgba="0.40 0.55 0.75 1"/></material>
+  <material name="post"><color rgba="0.80 0.64 0.20 1"/></material>
+  <link name="deck">
+    <visual><origin xyz="0 0 0.05"/><geometry><box size="2 1 0.10"/></geometry><material name="platform"/></visual>
+  </link>
+  <link name="marker">
+    <visual><origin xyz="0 0 0.15"/><geometry><cylinder radius="0.05" length="0.30"/></geometry><material name="post"/></visual>
+  </link>
+  <joint name="marker_mount" type="fixed">
+    <parent link="deck"/><child link="marker"/><origin xyz="0.75 0 0.10" rpy="0 0 0"/>
+  </joint>
+</robot>

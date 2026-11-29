@@ -1,0 +1,162 @@
+{
+  "field_frame": "field",
+  "reference_kind": "model_link_centers_not_robot_targets",
+  "frames": {
+    "key_retry": {
+      "parent_model_link": "l1_retry",
+      "xyz_m": [
+        -1.83,
+        2.6,
+        0.608
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "key_handover": {
+      "parent_model_link": "transfer",
+      "xyz_m": [
+        -3.5,
+        -1.3,
+        0.604
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "key_l1_team_tower_1": {
+      "parent_model_link": "l1_spot_team_1",
+      "xyz_m": [
+        -2.7,
+        2.7,
+        0.608
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "key_l1_team_tower_2": {
+      "parent_model_link": "l1_spot_team_2",
+      "xyz_m": [
+        -2.7,
+        -2.7,
+        0.608
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "key_l1_public_north": {
+      "parent_model_link": "l1_share_spot_north",
+      "xyz_m": [
+        0.0,
+        2.7,
+        0.608
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "key_l1_public_south": {
+      "parent_model_link": "l1_share_spot_south",
+      "xyz_m": [
+        0.0,
+        -2.7,
+        0.608
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "key_l2_tower_1": {
+      "parent_model_link": "l2_spot_1",
+      "xyz_m": [
+        -1.25,
+        -1.25,
+        0.907
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "key_l2_tower_2": {
+      "parent_model_link": "l2_spot_2",
+      "xyz_m": [
+        1.25,
+        1.25,
+        0.907
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "key_l2_tower_3": {
+      "parent_model_link": "l2_spot_3",
+      "xyz_m": [
+        -1.25,
+        1.25,
+        0.907
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "key_l2_tower_4": {
+      "parent_model_link": "l2_spot_4",
+      "xyz_m": [
+        1.25,
+        -1.25,
+        0.907
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "key_l2_center": {
+      "parent_model_link": "l2_top",
+      "xyz_m": [
+        0.0,
+        0.0,
+        0.903
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "key_central_cup": {
+      "parent_model_link": "central_dish",
+      "xyz_m": [
+        0.0,
+        0.0,
+        1.65
+      ],
+      "rpy_rad": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  }
+}
