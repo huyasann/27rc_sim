@@ -1,0 +1,21 @@
+# 实车参数：与 config/orbit.yaml（仿真）的差别只在"数据从哪来、命令往哪发"
+# 几何量两边一致——车是同一台车，柱子是同一根柱子。
+
+rc27_l2_circle_detector:
+  ros__parameters:
+    cylinder_radius_m: 0.135   # 中心柱半径，⌀270mm
+    # 实车扫描来自 3D 点云的切片，range_min 是 0.2m（见 pointcloud_to_laserscan）
+    range_max_m: 1.50          # 绕行时柱心在 0.585m，1.5m 已足够且能排除远处杂物
+    # 实车切片点云密度低于仿真 720 线，且可能有局部遮挡，内点门限比仿真再放宽一点
+    min_inlier_count: 20
+    confirm_frames: 5
+    # 3D 点云切片带噪比仿真大，判据放宽一档；先按此值上车，再据 inliers/rms 微调
+    inlier_tol_m: 0.035
+    max_rms_m: 0.025
+
+rc27_l2_orbit_controller:
+  ros__parameters:
+    orbit_radius_m: 0.585      # 圆心距 = 0.135 柱半径 + 0.10 间隙 + 0.35 车半深
+    orbit_omega_rps: 0.08      # 0.585 x 0.08 = 0.0468m/s，仍在平移合速 0.05 以内
+    target_laps: 1.0
+    enable: true

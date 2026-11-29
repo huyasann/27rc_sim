@@ -1,0 +1,20 @@
+# L2 圆柱识别与绕行的可调参数
+# 几何量都来自场地 SDF 实测，不建议随意改动
+
+rc27_l2_circle_detector:
+  ros__parameters:
+    cylinder_radius_m: 0.135   # 中心柱半径，⌀270mm
+    range_max_m: 1.50          # 参与拟合的最远距离
+    min_inlier_count: 25       # 最少内点数；0.585m 处柱面只占 26.7° 视场、约 54 个点
+    confirm_frames: 5          # 连续一致帧数才确认
+
+rc27_l2_orbit_controller:
+  ros__parameters:
+    orbit_radius_m: 0.585      # 圆心距 = 0.135 柱半径 + 0.10 间隙 + 0.35 车半深（底盘 0.70x0.70）
+    # 授权档：0.585 x 0.08 = 0.0468m/s，约 78 秒一圈，落在 heading_hold 授权包络内
+    # （平移合速 0.05、补偿角速 0.10）。要提速必须三个值一起改，只改 omega 会被限幅拉回去。
+    orbit_omega_rps: 0.08
+    max_linear_mps: 0.05       # 平移合速度上限，按向量长度限幅而非逐轴限幅
+    max_angular_rps: 0.10      # 角速度上限，含航向补偿
+    target_laps: 1.0           # 绕行圈数
+    enable: true               # 总开关
