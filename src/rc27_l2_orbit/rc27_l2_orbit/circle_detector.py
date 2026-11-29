@@ -1,4 +1,4 @@
-﻿"""L2 中心圆柱的二维雷达识别。
+"""L2 中心圆柱的二维雷达识别。
 
 一帧 LaserScan 进来，用"已知半径"的约束求圆柱轴心，
 连续若干帧一致后才发布确认结果。已知半径把待求量从三个降到两个。
@@ -230,7 +230,10 @@ class CircleDetector(Node):
             except Exception:
                 tf = None
         if tf is None:
-            raise RuntimeError("TF %s -> %s 不可用" % (frame, self._target_frame))
+            raise RuntimeError(
+                "TF %s -> %s 不可用（实车：确认 rc2026_base_tf 在跑，它提供 odom->base_link；"
+                "只在 l1_navigation.launch.py 里被拉起，只开传感器时要手动起）"
+                % (frame, self._target_frame))
         q = tf.transform.rotation
         t = tf.transform.translation
         rot = quaternion_to_matrix(q.x, q.y, q.z, q.w)

@@ -17,12 +17,15 @@
   <exec_depend>launch</exec_depend>
   <exec_depend>launch_ros</exec_depend>
   <exec_depend>rviz2</exec_depend>
-  <!-- 实车自带窄带切片时才用到（start_slicer:=true）；111 上已有此包 -->
+  <!-- 实车自带窄带切片时才用到（start_slicer:=true）；car_nav2 工作空间里已有此包 -->
   <exec_depend>pointcloud_to_laserscan</exec_depend>
 
-  <!-- 仅仿真入口 l2_orbit.launch.py 需要（世界文件与场地模型）；实车不需要这两个包 -->
-  <exec_depend>rc27_mix_sim</exec_depend>
-  <exec_depend>rc27_l1_red_v3</exec_depend>
+  <!--
+    仿真入口 l2_orbit.launch.py 还需要 rc27_mix_sim（世界文件）与 rc27_l1_red_v3（场地模型），
+    但那两个只存在于 MIX 的仿真工作空间。这里不声明为硬依赖，原因有两条：
+    1) 实车工作空间（111 的 car_nav2）没有 rc27_mix_sim，声明了会让 colcon 要求先构建它；
+    2) 仿真 launch 找不到包时会直接报错，定位成本比"依赖声明失败"更低。
+  -->
 
   <!-- 离线几何测试：不需要仿真和 ROS 图，colcon test 直接跑 -->
   <test_depend>python3-pytest</test_depend>

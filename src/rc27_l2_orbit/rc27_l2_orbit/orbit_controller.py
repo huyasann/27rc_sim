@@ -217,8 +217,14 @@ class OrbitController(Node):
         pose = self._lookup_pose()
         center_fresh = self._center is not None and \
             (now_ns - self._center_ns) / 1e9 <= CENTER_TIMEOUT_S
-        if pose is None or not center_fresh:
-            self._hold("WAITING")
+        if pose is None:
+            # 实车上这条 TF 由 rc2026_base_tf 发布，而它只在 l1_navigation.launch.py 里被拉起；
+            # 只开传感器时会缺这条链，提示要具体，别让人对着 WAITING 猜。
+            self._hold("无位姿 TF %s->%s（确认 rc2026_base_tf 在跑）"
+                       % (self._fixed_frame, self._base_frame))
+            return
+        if not center_fresh:
+            self._hold("无柱心（%s 未确认或已超时 %.1fs）" % (CENTER_TOPIC, CENTER_TIMEOUT_S))
             return
 
         x, y, yaw = pose
