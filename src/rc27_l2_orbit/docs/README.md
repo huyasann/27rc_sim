@@ -1,4 +1,4 @@
-# rc27_l2_orbit — L2 中心圆柱识别与贴边绕行
+﻿# rc27_l2_orbit — L2 中心圆柱识别与贴边绕行
 
 在仿真中给小车底盘加一台水平二维雷达，用它识别 L2 台面中心的圆柱（⌀270mm），
 然后让小车以该圆柱为圆心、车尾始终朝向圆柱做贴边绕行。
@@ -81,6 +81,7 @@ ros2 launch rc27_l2_orbit l2_orbit.launch.py sim_domain:=209
 | `heading_fault_rad` | 0.175 / **0.0524** | 航向偏差门限：仿真 10°，**实车 3°**；持续 1 s 才判故障 |
 | `require_gate_ready` | `false` / **`true`** | 是否要求驱动回传就绪心跳；仿真无此话题故关闭 |
 | `gate_ready_topic` | — / `/rc27_serial_driver/control_ready` | 与门控订阅同一路心跳，判据一致 |
+| `platform_limit_m` | 1.40 / **0.0** | 台面越界检查。只在固定系原点=场地中心时有意义；`odom` 系下必须关（否则按上电位置误判） |
 
 > **实车档的中止门限来自授权，不是性能参数。** `27rc_ws_msg/AGENTS.md` 第 114 行对平移航向
 > 补偿类混合运动写明「实际或预测向外偏角达到 3° 中止本轮」，故 `orbit_real.yaml` 取

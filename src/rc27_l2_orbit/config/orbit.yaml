@@ -20,3 +20,5 @@ rc27_l2_orbit_controller:
     enable: true               # 总开关
     # 仿真没有驱动回传就绪心跳（那是实车门控的机制），故关闭；实车档为 true
     require_gate_ready: false
+    # 仿真固定系 field 的原点就是台面中心，越界检查有意义
+    platform_limit_m: 1.40

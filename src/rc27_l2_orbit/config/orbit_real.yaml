@@ -32,3 +32,7 @@ rc27_l2_orbit_controller:
     # 打开后本节点在就绪前不进 ORBIT，避免"以为在绕行、实际原地不动"。仿真没有此心跳，故仿真档为 false。
     require_gate_ready: true
     gate_ready_topic: /rc27_serial_driver/control_ready
+    # 台面边界检查在 odom 系里没有意义（odom 原点是 Odin 上电位置，不是场地中心），
+    # 启用会按上电位置误判越界。实车档置 0 关闭；若改用 fixed_frame:=map 且有场地坐标，
+    # 可改回 1.40 恢复该保护。
+    platform_limit_m: 0.0

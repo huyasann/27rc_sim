@@ -70,7 +70,7 @@ MAX_PHI_STEP_RAD = math.radians(15.0)
 RADIUS_FAULT_M = 0.05         # 半径偏差故障门限
 HEADING_FAULT_RAD = math.radians(10.0)   # 航向偏差故障门限
 FAULT_HOLD_S = 1.00           # 故障持续判定时间
-PLATFORM_LIMIT_M = 1.40       # 台面边界，越界立即停车
+PLATFORM_LIMIT_M = 1.40       # 台面边界（仅固定系原点=场地中心时有意义），0 表示关闭
 MARKER_CIRCLE_SAMPLES = 96    # 轨道可视化采样点
 
 
@@ -109,6 +109,10 @@ class OrbitController(Node):
         # 打开后本节点在就绪前不进 ORBIT，避免"以为在绕行、其实原地不动"。
         self.declare_parameter("require_gate_ready", False)
         self.declare_parameter("gate_ready_topic", GATE_READY_TOPIC)
+        # 台面边界：只有固定系原点等于场地中心时才有意义。
+        # 实车默认系是 odom（原点是 Odin 上电位置），越界判据在那里没有物理含义，
+        # 会误触发，所以实车档置 0 关闭；用 field/map 时可重新启用。
+        self.declare_parameter("platform_limit_m", PLATFORM_LIMIT_M)
 
         self._radius_des = float(self.get_parameter("orbit_radius_m").value)   # 目标圆心距
         self._omega_des = float(self.get_parameter("orbit_omega_rps").value)   # 目标角速度
@@ -126,6 +130,8 @@ class OrbitController(Node):
         # 门控就绪互锁：仿真没有这个心跳，靠 require_gate_ready=false 关闭
         self._require_ready = bool(self.get_parameter("require_gate_ready").value)
         self._ready_topic = str(self.get_parameter("gate_ready_topic").value)
+        # 0 表示关闭台面边界检查（实车 odom 系用 0）
+        self._platform_limit = float(self.get_parameter("platform_limit_m").value)
 
         pub_qos = QoSProfile(depth=5, reliability=ReliabilityPolicy.RELIABLE,
                              history=HistoryPolicy.KEEP_LAST)
@@ -225,8 +231,8 @@ class OrbitController(Node):
         error_radius = radius - self._radius_des
         error_heading = wrap_angle(phi - yaw)
 
-        if max(abs(x), abs(y)) > PLATFORM_LIMIT_M:
-            self._trip("越出 L2 台面边界 x=%.3f y=%.3f" % (x, y))
+        if self._platform_limit > 0.0 and max(abs(x), abs(y)) > self._platform_limit:
+            self._trip("越出 L2 台面边界（%s 系内 x=%.3f y=%.3f）" % (self._fixed_frame, x, y))
             return
         self._radius_fault_s = self._radius_fault_s + dt if abs(error_radius) > self._radius_fault else 0.0
         self._heading_fault_s = self._heading_fault_s + dt if abs(error_heading) > self._heading_fault else 0.0
