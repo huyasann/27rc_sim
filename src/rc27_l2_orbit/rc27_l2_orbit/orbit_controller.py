@@ -14,18 +14,23 @@ from rclpy.duration import Duration
 from rclpy.node import Node
 from rclpy.qos import DurabilityPolicy, HistoryPolicy, QoSProfile, ReliabilityPolicy
 from geometry_msgs.msg import Point, PoseStamped, Twist
-from std_msgs.msg import String
+from std_msgs.msg import Bool, String
 from tf2_ros import Buffer, TransformListener
 from visualization_msgs.msg import Marker, MarkerArray
 
 # ---- 接口 ----
-# 默认值取实车：出口是门控输入而不是驱动入口，固定系用 map。仿真由 launch 显式覆盖。
+# 默认值取实车：出口是门控输入而不是驱动入口，固定系用 odom。仿真由 launch 显式覆盖。
+# 固定系为什么不是 map：map 只在导航栈（Nav2/定位）起来后才存在，本包常在不跑导航时使用；
+# Odin 驱动恒定发布 odom->base_link（control_command.yaml 的 send_odom_baselink_tf=1），
+# 所以 odom 是实车上唯一"开箱即用"的固定系。需要场地绝对坐标时再用 fixed_frame:=map。
 NODE_NAME = "rc27_l2_orbit_controller"          # 节点名
 CENTER_TOPIC = "/rc27/l2/cylinder_center"       # 圆柱轴心输入
 CMD_TOPIC = "/car_nav2/cmd_vel"                 # 速度出口（实车=门控输入，经门控再到驱动）
+GATE_READY_TOPIC = "/rc27_serial_driver/control_ready"  # 驱动回传就绪心跳（Bool），门控据此放行
+GATE_READY_TIMEOUT_S = 0.5      # 就绪心跳有效期：超时即视为门控不放行
 STATE_TOPIC = "/rc27/l2/orbit_state"            # 绕行状态输出
 MARKER_TOPIC = "/rc27/l2/orbit_markers"         # 理想轨道可视化
-FIXED_FRAME = "map"                             # 固定坐标系，柱心在其中静止（实车=map，仿真=field）
+FIXED_FRAME = "odom"                            # 固定坐标系（实车=odom：Odin恒定发布 odom->base_link；map 需导航栈）
 BASE_FRAME = "base_link"                        # 车体坐标系
 
 # ---- 轨道几何 ----
@@ -100,6 +105,10 @@ class OrbitController(Node):
         self.declare_parameter("heading_fault_rad", HEADING_FAULT_RAD)
         self.declare_parameter("max_linear_mps", MAX_LINEAR_MPS)
         self.declare_parameter("max_angular_rps", MAX_ANGULAR_RPS)
+        # 实车互锁：驱动回传未就绪时门控会静默补零，命令发出去车也不动。
+        # 打开后本节点在就绪前不进 ORBIT，避免"以为在绕行、其实原地不动"。
+        self.declare_parameter("require_gate_ready", False)
+        self.declare_parameter("gate_ready_topic", GATE_READY_TOPIC)
 
         self._radius_des = float(self.get_parameter("orbit_radius_m").value)   # 目标圆心距
         self._omega_des = float(self.get_parameter("orbit_omega_rps").value)   # 目标角速度
@@ -114,6 +123,9 @@ class OrbitController(Node):
         # 限速包络做成参数：默认值 = 实车 heading_hold 授权上限，调高必须有人授权
         self._max_linear = float(self.get_parameter("max_linear_mps").value)
         self._max_angular = float(self.get_parameter("max_angular_rps").value)
+        # 门控就绪互锁：仿真没有这个心跳，靠 require_gate_ready=false 关闭
+        self._require_ready = bool(self.get_parameter("require_gate_ready").value)
+        self._ready_topic = str(self.get_parameter("gate_ready_topic").value)
 
         pub_qos = QoSProfile(depth=5, reliability=ReliabilityPolicy.RELIABLE,
                              history=HistoryPolicy.KEEP_LAST)
@@ -121,6 +133,8 @@ class OrbitController(Node):
         self._state_pub = self.create_publisher(String, STATE_TOPIC, pub_qos)
         self._marker_pub = self.create_publisher(MarkerArray, MARKER_TOPIC, pub_qos)
         self.create_subscription(PoseStamped, CENTER_TOPIC, self._on_center, pub_qos)
+        # Bool 就绪心跳：与门控订阅同一路来源，用同一份超时语义判断"门控是否放行"
+        self.create_subscription(Bool, self._ready_topic, self._on_ready, pub_qos)
 
         self._tf_buffer = Buffer()
         self._tf_listener = TransformListener(self._tf_buffer, self)
@@ -135,6 +149,8 @@ class OrbitController(Node):
         self._radius_fault_s = 0.0   # 半径偏差持续时长
         self._heading_fault_s = 0.0  # 航向偏差持续时长
         self._start_ns = None        # 起步时刻
+        self._ready = False          # 驱动回传就绪心跳的当前值
+        self._ready_ns = 0           # 最近一次收到就绪心跳的时刻
         self._last_tick_ns = None    # 上一控制周期时刻
         self._last_report = {"radius_m": None, "heading_err_deg": None}
 
@@ -148,6 +164,19 @@ class OrbitController(Node):
     def _on_center(self, msg: PoseStamped) -> None:
         self._center = (msg.pose.position.x, msg.pose.position.y)
         self._center_ns = self.get_clock().now().nanoseconds
+
+    def _on_ready(self, msg: Bool) -> None:
+        """驱动回传就绪心跳。值本身可能抖动，判据仍是"最近一次是否为真且够新"。"""
+        self._ready = bool(msg.data)
+        self._ready_ns = self.get_clock().now().nanoseconds
+
+    def _gate_ready(self) -> bool:
+        """门控是否放行。与门控同一判据：值为真且心跳未过期。"""
+        if not self._require_ready:
+            return True
+        if not self._ready:
+            return False
+        return (self.get_clock().now().nanoseconds - self._ready_ns) / 1e9 <= GATE_READY_TIMEOUT_S
 
     def _lookup_pose(self):
         """返回车体在固定系下的 (x, y, yaw)，失败返回 None。"""
@@ -171,6 +200,12 @@ class OrbitController(Node):
 
         if not self._enabled:
             self._hold("DISABLED")
+            return
+
+        # 门控未放行时门控自己会补零，本节点若还以为在绕行，圈数不动、人却看着"在跑"。
+        # 这里主动降级为 PAUSED，把原因暴露到状态里。
+        if not self._gate_ready():
+            self._hold("GATE_NOT_READY")
             return
 
         pose = self._lookup_pose()
@@ -261,6 +296,10 @@ class OrbitController(Node):
         if self._state not in ("DONE", "FAULT"):
             self._state = "PAUSED" if self._start_ns is not None else "WAITING"
             self._last_phi = None
+        # 只在原因变化时打一条日志，避免 20Hz 刷屏
+        if getattr(self, "_hold_reason", None) != reason:
+            self._hold_reason = reason
+            self.get_logger().info("暂停/等待：%s" % reason)
         self._halt()
 
     def _trip(self, reason: str) -> None:
@@ -281,6 +320,7 @@ class OrbitController(Node):
             "omega_rps": round(self._omega_des, 4),
             "vmax_mps": self._max_linear,
             "wmax_rps": self._max_angular,
+            "gate_ready": bool(self._gate_ready()),
             "fault": self._fault_reason,
         }
         msg = String()

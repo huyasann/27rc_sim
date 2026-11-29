@@ -17,6 +17,10 @@
   <exec_depend>launch</exec_depend>
   <exec_depend>launch_ros</exec_depend>
   <exec_depend>rviz2</exec_depend>
+  <!-- 实车自带窄带切片时才用到（start_slicer:=true）；111 上已有此包 -->
+  <exec_depend>pointcloud_to_laserscan</exec_depend>
+
+  <!-- 仅仿真入口 l2_orbit.launch.py 需要（世界文件与场地模型）；实车不需要这两个包 -->
   <exec_depend>rc27_mix_sim</exec_depend>
   <exec_depend>rc27_l1_red_v3</exec_depend>
 

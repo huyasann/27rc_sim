@@ -18,3 +18,5 @@ rc27_l2_orbit_controller:
     max_angular_rps: 0.10      # 角速度上限，含航向补偿
     target_laps: 1.0           # 绕行圈数
     enable: true               # 总开关
+    # 仿真没有驱动回传就绪心跳（那是实车门控的机制），故关闭；实车档为 true
+    require_gate_ready: false

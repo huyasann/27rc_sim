@@ -28,3 +28,7 @@ rc27_l2_orbit_controller:
     # 略高于角度口径的等效值，使"角度先触发、位置兜底"两级都能生效。
     # 实测（仿真）圆心距最大偏差 7.9mm，余量约 4.4 倍。
     radius_fault_m: 0.035
+    # 驱动回传未就绪时门控会静默补零（gate.yaml 的 ready_timeout_sec=0.2）。
+    # 打开后本节点在就绪前不进 ORBIT，避免"以为在绕行、实际原地不动"。仿真没有此心跳，故仿真档为 false。
+    require_gate_ready: true
+    gate_ready_topic: /rc27_serial_driver/control_ready

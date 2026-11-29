@@ -25,7 +25,7 @@ SCAN_TOPIC = "/odin1/scan"                     # 扫描输入（实车为点云�
 CENTER_TOPIC = "/rc27/l2/cylinder_center"      # 圆柱轴心位姿输出
 STATUS_TOPIC = "/rc27/l2/cylinder_status"      # 状态与质量指标输出
 MARKER_TOPIC = "/rc27/l2/cylinder_markers"     # RViz 可视化
-TARGET_FRAME = "map"                           # 输出坐标系，柱心在其中静止（实车=map，仿真=field）
+TARGET_FRAME = "odom"                          # 输出坐标系（实车=odom 恒定可用；map 需导航栈；仿真=field）
 SCAN_FRAME_FALLBACK = "base_link"              # 消息没带 frame_id 时的兜底
 
 # ---- 几何先验（来自 rc27_l1_red_v3/models/rc27_l1_red_v3/model.sdf）----

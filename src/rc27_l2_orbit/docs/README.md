@@ -79,6 +79,8 @@ ros2 launch rc27_l2_orbit l2_orbit.launch.py sim_domain:=209
 | `cylinder_radius_m` | 0.135 | 拟合用的已知半径 |
 | `radius_fault_m` | 0.05 / **0.035** | 半径偏差持续 1 s 超过此值即 `FAULT`；实车档收紧到 35 mm（见下） |
 | `heading_fault_rad` | 0.175 / **0.0524** | 航向偏差门限：仿真 10°，**实车 3°**；持续 1 s 才判故障 |
+| `require_gate_ready` | `false` / **`true`** | 是否要求驱动回传就绪心跳；仿真无此话题故关闭 |
+| `gate_ready_topic` | — / `/rc27_serial_driver/control_ready` | 与门控订阅同一路心跳，判据一致 |
 
 > **实车档的中止门限来自授权，不是性能参数。** `27rc_ws_msg/AGENTS.md` 第 114 行对平移航向
 > 补偿类混合运动写明「实际或预测向外偏角达到 3° 中止本轮」，故 `orbit_real.yaml` 取
@@ -136,29 +138,35 @@ ros2 launch rc27_l2_orbit l2_orbit.launch.py sim_domain:=209
 |---|---|---|
 | `scan_topic` | `/sep_sim/scan2d`（SDF 里的 ray 传感器） | `/odin1/scan`（`pointcloud_to_laserscan` 切片） |
 | `cmd_topic` | `/sep_sim/executed_cmd_vel`（直通底盘） | `/car_nav2/cmd_vel`（**门控输入**） |
-| `fixed_frame` | `field` | `map` |
+| `fixed_frame` | `field` | `odom`（有定位时可 `map`） |
+| `require_gate_ready` | `false` | `true` |
 | `use_sim_time` | `true` | `false` |
 
 节点默认值取的是**实车**那一列，所以直接在车上 `ros2 run` 或走实车 launch 就是对的；
-仿真必须由 launch 覆盖。已用 `use_sim_time:=false` + 独立话题在仿真数据上验证过这条路径：
-识别照常 `CONFIRMED`，控制器稳定 20 Hz 输出。
+仿真必须由 launch 覆盖。已按实车切片参数（0.0043 增量、108 内点）造数据加 `odom->base_link`
+TF 验证过这条路径：柱心误差 0.0 mm，`CONFIRMED` 稳定。
 
-### 实车必须自己确认的 4 件事
+### 实车必须自己确认的 5 件事
 
 1. **切片高度**。现有 `/odin1/scan` 的 `min_height:0.0 / max_height:1.5` 是相对 `base_link`
-   的高带投影，会把该高度带里**所有**东西都拍平（机械臂、队友车、墙）。建议给本包单独起
-   一路窄切片（`base_link` 之上 0.05–0.25 m，对应柱体 1.09–1.29 m），只留柱身。
-2. **`map` 系里柱子是否静止**。本包假设圆心在 `fixed_frame` 中不动；若定位漂移明显，
-   会把漂移直接算成半径误差（`radius_fault_m` 就是为这个留的旋钮，但它的取值受 3° 授权约束，
-不是可随意调大的余量）。
+   的高带投影，会把该高度带里**所有**东西都拍平（机械臂、队友车、墙）。可用
+   `start_slicer:=true` 让本包自带一路窄带切片（发 `/rc27/l2/scan`，**不改共享配置**），
+   高度带用 `slice_min_height` / `slice_max_height` 传，必须上车标定。
+2. **`odom` 系漂移**。默认用 `odom` 是为了"不开导航也能跑"，代价是漂移会被直接算成半径误差
+   （`radius_fault_m` 是为此留的旋钮，但它的取值受 3° 授权约束，不是可随意调大的余量）。
+   已有 `map` 定位时用 `fixed_frame:=map` 覆盖。
 3. **柱面能否被扫到**。实车扫描是点云切片，柱面只有 26.7° 张角、几十个点，
    且 `range_min=0.2`、`range_max=15`，与仿真 720 线不同 —— 首次上车先看 `inliers`
    与 `rms_m` 是否落在合理区间（本文档第六节给了仿真基准值）。
 4. **门控行为**。速度持续 20 Hz 发布，不会触发门控 0.2 s 上游超时；门控自身上限
    0.10 m/s / 0.25 rad/s 比本包 0.0468 / 0.08 更宽，所以本包的限速才是实际约束。
    不绕行时持续发零速心跳，停车是显式意图而不是靠断流兜底。
+   **驱动未就绪时门控静默补零**，所以实车档开了 `require_gate_ready:=true`：心跳不来
+   就停在 `WAITING` 并打 `GATE_NOT_READY`，不会假装在绕行。先确认
+   `/rc27_serial_driver/control_ready` 在发 `true`。
 5. **RViz 固定系**：`rviz/l2_orbit.rviz` 写的是 `field`（仿真）。实车看不到 `field`，
-   `use_rviz:=true` 时请把 Fixed Frame 改成 `map`，否则界面报 `Fixed Frame [field] does not exist`。
+   `use_rviz:=true` 时请把 Fixed Frame 改成 `odom`（或 `map`），否则界面报
+   `Fixed Frame [field] does not exist`。
 
 ## 六、验证方法
 

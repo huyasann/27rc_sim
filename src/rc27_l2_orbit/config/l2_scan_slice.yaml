@@ -1,0 +1,28 @@
+# 本包自带的窄带切片参数（只在 l2_orbit_real.launch.py 的 start_slicer:=true 时启用）
+#
+# 为什么要自带一路：共享的 /odin1/scan 是 pointcloud_to_laserscan 的全高带输出
+# （min_height 0.0 / max_height 1.5），会把该高度带内的一切拍平；识别侧靠角度分簇兜底。
+# 自带一路窄带能让柱面点更干净。**共享的 params_pointcloud_to_laserscan.yaml 一字不改**，
+# 因此不影响导航与队友。
+#
+# ⚠ 高度带必须在车上实测标定，下面只是起点：
+#   柱体在场地里的 z 范围约 0.900–1.600 m，但 min_height/max_height 是相对 base_link 的，
+#   而 base_link 的实际安装高度只有上车能量。启动时请用 slice_min_height / slice_max_height
+#   两个启动参数覆盖，不要改这个文件里的值再当"已标定"用。
+
+rc27_l2_scan_slicer:
+  ros__parameters:
+    target_frame: base_link      # 切片结果挂在车体系，识别节点再按 TF 变到 odom
+    transform_tolerance: 0.01    # 与共享配置一致
+    cloud_in_reliable: false     # Odin 点云是 best_effort
+    scan_out_reliable: true      # 本包内部消费，用可靠传输
+    angle_min: -3.14159
+    angle_max: 3.14159
+    angle_increment: 0.0043      # 与共享配置一致，约 730 线
+    scan_time: 0.1
+    range_min: 0.2               # 与共享配置一致
+    range_max: 3.0               # 柱心 0.585m，3m 足够且能挡掉远处杂物
+    use_inf: true
+    inf_epsilon: 1.0
+    min_height: 0.30             # 起点值，须上车标定（见文首说明）
+    max_height: 0.90             # 起点值，须上车标定（见文首说明）
