@@ -26,7 +26,10 @@ Odin 驱动恒定发布 `odom->base_link`（`control_command.yaml` 的
 `max_height 1.5`），会把该高度带内的一切拍平；识别侧靠角度分簇兜底。
 若希望更干净的柱面点，可用 `start_slicer:=true` 让本包另起一路窄带切片，
 输出到 `/rc27/l2/scan`——**共享的切片配置一字不改**，因此不影响导航。
-窄带高度必须在车上实测标定（见 `config/l2_scan_slice.yaml`）。
+窄带高度必须在车上实测标定（见 `config/l2_scan_slice.yaml`）。默认值 0.90~1.50 的依据：
+2026-11-30 在 111 上实测 `odom->base_link` 的 z≈0.018 m，即 base_link 在地面附近，
+而 L2 柱体在场地坐标里是 0.900~1.600 m，换到 base_link 就是 0.88~1.58 m。
+早期给的 0.30~0.90 落在柱子下方，是错的。
 """
 import os
 
@@ -104,10 +107,10 @@ def generate_launch_description() -> LaunchDescription:
                               description="固定坐标系：odom（默认，恒定可用）或 map（需定位栈）"),
         DeclareLaunchArgument("start_slicer", default_value="false",
                               description="是否自带一路窄带切片到 %s（不动共享切片配置）" % L2_SCAN_TOPIC),
-        DeclareLaunchArgument("slice_min_height", default_value="0.30",
-                              description="窄带切片下限，相对 base_link，须上车标定"),
-        DeclareLaunchArgument("slice_max_height", default_value="0.90",
-                              description="窄带切片上限，相对 base_link，须上车标定"),
+        DeclareLaunchArgument("slice_min_height", default_value="0.90",
+                              description="窄带切片下限，相对 base_link，须上车按柱高复核"),
+        DeclareLaunchArgument("slice_max_height", default_value="1.50",
+                              description="窄带切片上限，相对 base_link，须上车按柱高复核"),
         DeclareLaunchArgument("use_rviz", default_value="false",
                               description="是否同时启动 RViz（实车默认不启）"),
         OpaqueFunction(function=_build),

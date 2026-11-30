@@ -17,6 +17,8 @@
   <exec_depend>launch</exec_depend>
   <exec_depend>launch_ros</exec_depend>
   <exec_depend>rviz2</exec_depend>
+  <!-- scoped 适配层：经 /rc27_motion_gate/set_parameters 开关门控，与团队既有做法一致 -->
+  <exec_depend>rcl_interfaces</exec_depend>
   <!-- 实车自带窄带切片时才用到（start_slicer:=true）；car_nav2 工作空间里已有此包 -->
   <exec_depend>pointcloud_to_laserscan</exec_depend>
 

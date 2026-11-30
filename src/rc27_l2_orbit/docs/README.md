@@ -1,4 +1,4 @@
-﻿# rc27_l2_orbit — L2 中心圆柱识别与贴边绕行
+# rc27_l2_orbit — L2 中心圆柱识别与贴边绕行
 
 在仿真中给小车底盘加一台水平二维雷达，用它识别 L2 台面中心的圆柱（⌀270mm），
 然后让小车以该圆柱为圆心、车尾始终朝向圆柱做贴边绕行。
@@ -66,6 +66,19 @@ ros2 launch rc27_l2_orbit l2_orbit.launch.py sim_domain:=209
 
 状态 JSON 字段：`state`（`SEARCHING/CANDIDATE/CONFIRMED/LOST`、`WAITING/ORBIT/PAUSED/DONE/FAULT`）、
 `rms_m`、`inliers`、`arc_deg`、`radius_m`、`heading_err_deg`、`laps`、`angle_deg`、`fault`。
+
+### 走四塔门控时多出来的话题（`l2_orbit_scoped.launch.py`）
+
+| 方向 | 话题 | 类型 | 说明 |
+|---|---|---|---|
+| 出 | `/rc27/l1/scoped_motion_request` | `std_msgs/String`，JSON | **真正有执行权的速度入口**（门控只认这个） |
+| 出 | `/rc27/l2/scoped_state` | `std_msgs/String`，JSON | 适配层状态：`state`/`reason`/`seq`/`frames`/`gate_enabled_by_us` |
+| 入 | `/rc27/l1/tower_gate_ack` | `std_msgs/String` | 起轮受理回执，是"能不能动"的唯一凭据 |
+| 入 | `/rc27/l1/tower_spin_fault` | `std_msgs/String` | 门控故障，收到即 `FAULT` 并关闸 |
+| 服务 | `/rc27_motion_gate/set_parameters` | `rcl_interfaces/SetParameters` | 开关门控 `enabled`（`auto_arm:=true` 时才用） |
+
+这四个话题都不是本包拥有的：它们属于四塔门控，本包只是**消费方**。
+`/rc27/l2/scoped_state` 才是本包新出的接口，已登记在 `docs/接口文档/`。
 
 ## 四、参数（`config/orbit.yaml`）
 
@@ -142,6 +155,9 @@ ros2 launch rc27_l2_orbit l2_orbit.launch.py sim_domain:=209
 | `fixed_frame` | `field` | `odom`（有定位时可 `map`） |
 | `require_gate_ready` | `false` | `true` |
 | `use_sim_time` | `true` | `false` |
+
+实车还有第三个入口 `l2_orbit_scoped.launch.py`：前置接口与上表相同，
+只多一个 `session_id`（必须等于四塔门控的 `--session-id`），速度改走 scoped 请求流。
 
 节点默认值取的是**实车**那一列，所以直接在车上 `ros2 run` 或走实车 launch 就是对的；
 仿真必须由 launch 覆盖。已按实车切片参数（0.0043 增量、108 内点）造数据加 `odom->base_link`

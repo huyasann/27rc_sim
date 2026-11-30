@@ -1,161 +1,71 @@
 Panels:
   - Class: rviz_common/Displays
-    Help Height: 70
     Name: Displays
-    Property Tree Widget:
-      Expanded: ~
-      Splitter Ratio: 0.5
-    Tree Height: 545
 Visualization Manager:
-  Class: ""
-  Displays:
-    - Alpha: 0.25
-      Cell Size: 0.25
-      Class: rviz_default_plugins/Grid
-      Color: 160; 160; 164
-      Enabled: true
-      Line Style:
-        Line Width: 0.029999999329447746
-        Value: Lines
-      Name: L2 台面网格
-      Normal Cell Count: 0
-      Offset:
-        X: 0
-        Y: 0
-        Z: 0
-      Plane: XY
-      Plane Cell Count: 16
-      Reference Frame: <Fixed Frame>
-      Value: true
-    - Alpha: 1
-      Autocompute Intensity Bounds: true
-      Autocompute Value Bounds:
-        Max Value: 10
-        Min Value: -10
-        Value: true
-      Axis: Z
-      Channel Name: intensity
-      Class: rviz_default_plugins/LaserScan
-      Color: 0; 255; 200
-      Color Transformer: FlatColor
-      Decay Time: 0
-      Enabled: true
-      Invert Rainbow: false
-      Max Color: 255; 255; 255
-      Max Intensity: 4096
-      Min Color: 0; 0; 0
-      Min Intensity: 0
-      Name: 二维雷达 /sep_sim/scan2d
-      Position Transformer: XYZ
-      Selectable: true
-      Size (Pixels): 3
-      Size (m): 0.009999999776482582
-      Style: Points
-      Topic:
-        Depth: 5
-        Durability Policy: Volatile
-        Filter size: 10
-        History Policy: Keep Last
-        Reliability Policy: Best Effort
-        Value: /sep_sim/scan2d
-      Use Fixed Frame: true
-      Use rainbow: true
-      Value: true
-    - Class: rviz_default_plugins/MarkerArray
-      Enabled: true
-      Name: 圆柱拟合结果
-      Namespaces:
-        cylinder_fit: true
-      Topic:
-        Depth: 5
-        Durability Policy: Volatile
-        History Policy: Keep Last
-        Reliability Policy: Reliable
-        Value: /rc27/l2/cylinder_markers
-      Value: true
-    - Class: rviz_default_plugins/MarkerArray
-      Enabled: true
-      Name: 理想绕行轨道
-      Namespaces:
-        orbit_ring: true
-      Topic:
-        Depth: 5
-        Durability Policy: Volatile
-        History Policy: Keep Last
-        Reliability Policy: Reliable
-        Value: /rc27/l2/orbit_markers
-      Value: true
-    - Class: rviz_default_plugins/TF
-      Enabled: true
-      Frame Timeout: 15
-      Frames:
-        All Enabled: false
-        base_link:
-          Value: true
-        field:
-          Value: true
-        sim_lidar_2d:
-          Value: true
-        world:
-          Value: true
-      Marker Scale: 0.2199999988079071
-      Name: 车身与雷达坐标系
-      Show Arrows: true
-      Show Axes: true
-      Show Names: true
-      Tree:
-        world:
-          base_link:
-            sim_lidar_2d:
-              {}
-          field:
-            {}
-      Update Interval: 0
-      Value: true
-  Enabled: true
+  Class: ''
   Global Options:
     Background Color: 29; 34; 39
     Fixed Frame: field
     Frame Rate: 30
-  Name: root
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Enabled: true
+      Name: L2 台面网格
+      Cell Size: 0.25
+      Plane Cell Count: 16
+      Alpha: 0.25
+    - Class: rviz_default_plugins/LaserScan
+      Enabled: true
+      Name: 二维雷达 /sep_sim/scan2d
+      Topic:
+        Value: /sep_sim/scan2d
+        Reliability Policy: Best Effort
+        Durability Policy: Volatile
+        Depth: 5
+      Style: Points
+      Size (Pixels): 3
+      Color Transformer: FlatColor
+      Color: 0; 255; 200
+      Decay Time: 0
+    - Class: rviz_default_plugins/MarkerArray
+      Enabled: true
+      Name: 圆柱拟合结果
+      Topic:
+        Value: /rc27/l2/cylinder_markers
+        Reliability Policy: Reliable
+        Durability Policy: Volatile
+        Depth: 5
+    - Class: rviz_default_plugins/MarkerArray
+      Enabled: true
+      Name: 理想绕行轨道
+      Topic:
+        Value: /rc27/l2/orbit_markers
+        Reliability Policy: Reliable
+        Durability Policy: Volatile
+        Depth: 5
+    - Class: rviz_default_plugins/TF
+      Enabled: true
+      Name: 车身与雷达坐标系
+      Frame Timeout: 15
+      Marker Scale: 0.22
+      Show Arrows: true
+      Show Axes: true
+      Show Names: true
+      Frames:
+        All Enabled: false
+        base_link: {Value: true}
+        sim_lidar_2d: {Value: true}
   Tools:
     - Class: rviz_default_plugins/Interact
-      Hide Inactive Objects: true
     - Class: rviz_default_plugins/MoveCamera
-  Transformation:
-    Current:
-      Class: rviz_default_plugins/TF
-  Value: true
   Views:
     Current:
       Class: rviz_default_plugins/Orbit
-      Distance: 2.200000047683716
-      Enable Stereo Rendering:
-        Stereo Eye Separation: 0.05999999865889549
-        Stereo Focal Distance: 1
-        Swap Stereo Eyes: false
-        Value: false
-      Focal Point:
-        X: 0
-        Y: 0
-        Z: 1.0499999523162842
-      Focal Shape Fixed Size: true
-      Focal Shape Size: 0.05000000074505806
-      Invert Z Axis: false
-      Name: Current View
-      Near Clip Distance: 0.009999999776482582
-      Pitch: 1.100000023841858
+      Distance: 2.2
+      Focal Point: {X: 0.0, Y: 0.0, Z: 1.05}
+      Pitch: 1.1
+      Yaw: 0.6
       Target Frame: <Fixed Frame>
-      Value: Orbit (rviz_default_plugins)
-      Yaw: 0.6000000238418579
-    Saved: ~
 Window Geometry:
-  Displays:
-    collapsed: false
+  Width: 1000
   Height: 760
-  Hide Left Dock: false
-  Hide Right Dock: false
-  QMainWindow State: 000000ff00000000fd000000010000000000000156000002a2fc0200000001fb000000100044006900730070006c006100790073010000003b000002a2000000c700ffffff000007f0000002a200000004000000040000000800000008fc0000000100000002000000010000000a0054006f006f006c00730100000000ffffffff0000000000000000
-  Width: 2380
-  X: 120
-  Y: 620

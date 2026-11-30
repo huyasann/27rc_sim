@@ -27,6 +27,7 @@ setup(
         "console_scripts": [
             "circle_detector = rc27_l2_orbit.circle_detector:main",
             "orbit_controller = rc27_l2_orbit.orbit_controller:main",
+            "scoped_adapter = rc27_l2_orbit.scoped_adapter:main",
         ],
     },
 )

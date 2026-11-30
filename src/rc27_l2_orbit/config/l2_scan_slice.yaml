@@ -5,10 +5,12 @@
 # 自带一路窄带能让柱面点更干净。**共享的 params_pointcloud_to_laserscan.yaml 一字不改**，
 # 因此不影响导航与队友。
 #
-# ⚠ 高度带必须在车上实测标定，下面只是起点：
-#   柱体在场地里的 z 范围约 0.900–1.600 m，但 min_height/max_height 是相对 base_link 的，
-#   而 base_link 的实际安装高度只有上车能量。启动时请用 slice_min_height / slice_max_height
-#   两个启动参数覆盖，不要改这个文件里的值再当"已标定"用。
+# ⚠ 高度带仍须上车按柱高复核，下面的 0.90/1.50 有实测依据但只是起点：
+#   2026-11-30 在 111 上实测 odom->base_link 的 z≈0.018 m，即 base_link 在地面附近；
+#   柱体在场地里 z≈0.900–1.600 m，换到 base_link 就是 0.88–1.58 m。
+#   （早期版本写的 0.30/0.90 落在柱子下方，是错的。）
+#   上车请用 slice_min_height / slice_max_height 两个启动参数覆盖，
+#   不要改这个文件里的值再当"已标定"用。
 
 rc27_l2_scan_slicer:
   ros__parameters:
@@ -24,5 +26,5 @@ rc27_l2_scan_slicer:
     range_max: 3.0               # 柱心 0.585m，3m 足够且能挡掉远处杂物
     use_inf: true
     inf_epsilon: 1.0
-    min_height: 0.30             # 起点值，须上车标定（见文首说明）
-    max_height: 0.90             # 起点值，须上车标定（见文首说明）
+    min_height: 0.90             # 起点值（base_link 实测在地面附近），须上车复核
+    max_height: 1.50             # 起点值，须上车复核

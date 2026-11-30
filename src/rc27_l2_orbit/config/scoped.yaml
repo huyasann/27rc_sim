@@ -1,0 +1,19 @@
+# scoped 适配层：把绕行速度转成四塔门控的请求流
+# 上限按绕行包自身的安全包络给：0.05 m/s / 0.10 rad/s。
+# 注意四塔门控自己的 gate.yaml 是 0.3 m/s / 2.0 rad/s，比这里宽 6 倍，
+# 所以这道钳位是 scoped 路径上唯一的硬约束，不要随手放大。
+rc27_l2_scoped_adapter:
+  ros__parameters:
+    # 必须等于门控进程启动时的 --session-id（例如 tower.launch.py 传入的会话名）
+    session_id: "l2_orbit"
+    # 0 表示用当前 unix 秒自动取值，保证同一门控进程里第二次起轮也"比上次大"
+    round_id: 0
+    operator_event: 0
+    max_linear_mps: 0.05
+    max_angular_rps: 0.10
+    cmd_timeout_sec: 0.20
+    stop_hold_sec: 0.50
+    publish_period_sec: 0.05
+    # true：本节点在起轮回执后自己打开门控（与 real_route.py 的做法一致）
+    # false：由人执行 ros2 param set /rc27_motion_gate enabled true
+    auto_arm: true
