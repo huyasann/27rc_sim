@@ -145,11 +145,23 @@ def arc_coverage_deg(points: np.ndarray, center: np.ndarray) -> float:
 
 
 def quaternion_to_matrix(x: float, y: float, z: float, w: float) -> np.ndarray:
-    """四元数转 2x2 旋转（只取平面部分，扫描是水平的）。"""
+    """四元数转完整 3D 旋转矩阵。"""
     return np.array([
-        [1.0 - 2.0 * (y * y + z * z), 2.0 * (x * y - z * w)],
-        [2.0 * (x * y + z * w), 1.0 - 2.0 * (x * x + z * z)],
+        [1.0 - 2.0 * (y * y + z * z), 2.0 * (x * y - z * w),
+         2.0 * (x * z + y * w)],
+        [2.0 * (x * y + z * w), 1.0 - 2.0 * (x * x + z * z),
+         2.0 * (y * z - x * w)],
+        [2.0 * (x * z - y * w), 2.0 * (y * z + x * w),
+         1.0 - 2.0 * (x * x + y * y)],
     ])
+
+
+def transform_scan_points(points: np.ndarray, translation: np.ndarray,
+                          rotation: np.ndarray) -> np.ndarray:
+    """将 LaserScan 平面点变换到目标系后投影到水平 XY 平面。"""
+    points = np.asarray(points, dtype=np.float64)
+    points_3d = np.column_stack((points, np.zeros(points.shape[0])))
+    return (rotation @ points_3d.T).T[:, :2] + translation[:2]
 
 
 class CircleDetector(Node):
@@ -220,7 +232,7 @@ class CircleDetector(Node):
                                 selected * np.sin(angles[valid])))
 
     # ---- 坐标变换 ----
-    def _to_field(self, point: np.ndarray, stamp) -> np.ndarray:
+    def _scan_points_to_target(self, points: np.ndarray, stamp) -> np.ndarray:
         frame = self._scan_frame
         for query in (stamp, rclpy.time.Time()):
             try:
@@ -237,7 +249,10 @@ class CircleDetector(Node):
         q = tf.transform.rotation
         t = tf.transform.translation
         rot = quaternion_to_matrix(q.x, q.y, q.z, q.w)
-        return rot @ point + np.array([t.x, t.y])
+        translation = np.array([t.x, t.y, t.z])
+        self._sensor_xy = translation[:2]
+        # 先完整 3D 变换每个 z=0 扫描平面点，再投影到目标系水平 XY。
+        return transform_scan_points(points, translation, rot)
 
     # ---- 主回调 ----
     def _on_scan(self, msg: LaserScan) -> None:
@@ -248,8 +263,18 @@ class CircleDetector(Node):
             self._reject("points=%d" % points.shape[0])
             return
 
-        # 先按角度连续性切簇，再逐簇尝试拟合。实车点云切片会把机械臂、队友车、
-        # 墙一起拍平，直接对全部点拟合会让点对法锁到非柱面上。
+        # 先把扫描平面内的每个点按 3D TF 变换至水平目标系，
+        # 再聚类与拟合。若先在倾斜扫描平面按水平柱半径拟合会引入几何偏差。
+        try:
+            points = self._scan_points_to_target(points, msg.header.stamp)
+        except RuntimeError as error:
+            self._reject(str(error))
+            return
+        if not np.all(np.isfinite(points)):
+            self._reject("变换后的扫描点含非有限值")
+            return
+
+        # 实车点云切片会把机械臂、队友车、墙一起投影；按角度分簇后逐簇尝试。
         clusters = angular_clusters(points, self._cluster_gap)
         fitted = None
         for cluster in clusters[:MAX_CLUSTER_TRIALS]:
@@ -264,14 +289,12 @@ class CircleDetector(Node):
         arc = fitted["arc"]
         count = fitted["inliers"]
 
-        try:
-            world = self._to_field(center, msg.header.stamp)
-        except RuntimeError as error:
-            self._reject(str(error))
+        if not (np.isfinite(center[0]) and np.isfinite(center[1])):
+            self._reject("center=(%s,%s) 非有限值" % (center[0], center[1]))
             return
 
         self._metrics = {"rms_m": round(rms, 4), "inliers": count, "arc_deg": round(arc, 1)}
-        self._accept(world, msg.header.stamp)
+        self._accept(center, msg.header.stamp)
 
     def _fit_cluster(self, points: np.ndarray) -> dict | None:
         """对一簇点做固定半径拟合；不满足判据返回 None。"""
@@ -324,7 +347,6 @@ class CircleDetector(Node):
             return 1e9
         return (self.get_clock().now().nanoseconds - self._last_good_ns) / 1e9
 
-    # ---- 发布 ----
     def _publish_center(self, stamp) -> None:
         msg = PoseStamped()
         msg.header.stamp = stamp
@@ -336,25 +358,21 @@ class CircleDetector(Node):
         self._center_pub.publish(msg)
 
     def _publish_markers(self) -> None:
-        array = MarkerArray()
-        center = self._center if self._center is not None else (
-            self._centers[-1] if self._centers else None)
-        if center is None:
+        if not self._centers and self._center is None:
             return
+        center = self._center if self._center is not None else self._centers[-1]
+        array = MarkerArray()
 
         circle = Marker()
         circle.header.frame_id = self._target_frame
         circle.header.stamp = self.get_clock().now().to_msg()
-        circle.ns = "cylinder_fit"
-        circle.id = 0
-        circle.type = Marker.LINE_STRIP
-        circle.action = Marker.ADD
-        circle.scale.x = MARKER_SCALE_M
+        circle.ns, circle.id = "pillar_fit", 0
+        circle.type, circle.action = Marker.LINE_STRIP, Marker.ADD
         circle.pose.orientation.w = 1.0
+        circle.scale.x = MARKER_SCALE_M
         circle.color.r, circle.color.g, circle.color.b, circle.color.a = 0.0, 1.0, 0.9, 1.0
         for index in range(MARKER_CIRCLE_SAMPLES + 1):
             angle = 2.0 * math.pi * index / MARKER_CIRCLE_SAMPLES
-            from geometry_msgs.msg import Point
             point = Point()
             point.x = center[0] + self._radius * math.cos(angle)
             point.y = center[1] + self._radius * math.sin(angle)
@@ -363,32 +381,24 @@ class CircleDetector(Node):
 
         axle = Marker()
         axle.header = circle.header
-        axle.ns = "cylinder_fit"
-        axle.id = 1
-        axle.type = Marker.CYLINDER
-        axle.action = Marker.ADD
-        axle.pose.position.x = center[0]
-        axle.pose.position.y = center[1]
+        axle.ns, axle.id = "pillar_fit", 1
+        axle.type, axle.action = Marker.CYLINDER, Marker.ADD
+        axle.pose.position.x, axle.pose.position.y = center
         axle.pose.position.z = 0.5 * (CYLINDER_BASE_Z_M + CYLINDER_TOP_Z_M)
         axle.pose.orientation.w = 1.0
-        axle.scale.x = 2.0 * self._radius
-        axle.scale.y = 2.0 * self._radius
+        axle.scale.x = axle.scale.y = 2.0 * self._radius
         axle.scale.z = CYLINDER_TOP_Z_M - CYLINDER_BASE_Z_M
         axle.color.r, axle.color.g, axle.color.b, axle.color.a = 0.1, 0.9, 1.0, 0.35
 
         hub = Marker()
         hub.header = circle.header
-        hub.ns = "cylinder_fit"
-        hub.id = 2
-        hub.type = Marker.SPHERE
-        hub.action = Marker.ADD
-        hub.pose.position.x = center[0]
-        hub.pose.position.y = center[1]
+        hub.ns, hub.id = "pillar_fit", 2
+        hub.type, hub.action = Marker.SPHERE, Marker.ADD
+        hub.pose.position.x, hub.pose.position.y = center
         hub.pose.position.z = self._marker_z
         hub.pose.orientation.w = 1.0
         hub.scale.x = hub.scale.y = hub.scale.z = 0.04
         hub.color.r, hub.color.g, hub.color.b, hub.color.a = 1.0, 0.4, 0.0, 1.0
-
         array.markers = [circle, axle, hub]
         self._marker_pub.publish(array)
 
@@ -396,20 +406,20 @@ class CircleDetector(Node):
         if self._state == "CONFIRMED" and self._age_s() > LOST_TIMEOUT_S:
             self._state = "LOST"
             self._center = None
+        age = self._age_s()
+        self._publish_markers()
         payload = {
             "state": self._state,
             "radius_m": round(self._radius, 4),
             "rms_m": self._metrics["rms_m"],
             "inliers": self._metrics["inliers"],
             "arc_deg": self._metrics["arc_deg"],
-            "age_s": None if self._age_s() > 1e8 else round(self._age_s(), 3),
+            "age_s": None if age > 1e8 else round(age, 3),
             "scans": self._scan_count,
             "center": None if self._center is None else [round(v, 4) for v in self._center],
-            "reject": getattr(self, "_last_reject", ""),
+            "reject": self._last_reject,
         }
-        msg = String()
-        msg.data = json.dumps(payload, ensure_ascii=False)
-        self._status_pub.publish(msg)
+        self._status_pub.publish(String(data=json.dumps(payload, ensure_ascii=False)))
 
 
 def main() -> None:
@@ -417,9 +427,11 @@ def main() -> None:
     node = CircleDetector()
     try:
         rclpy.spin(node)
+    except KeyboardInterrupt:
+        pass
     finally:
         node.destroy_node()
-        rclpy.shutdown()
+        rclpy.try_shutdown()
 
 
 if __name__ == "__main__":
