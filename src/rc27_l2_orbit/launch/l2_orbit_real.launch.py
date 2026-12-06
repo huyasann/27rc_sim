@@ -60,14 +60,18 @@ def _build(context, *args, **kwargs) -> list:
     config = os.path.join(package_share, "config", CONFIG)
     start_slicer = _flag(context, "start_slicer")
     use_rviz = _flag(context, "use_rviz")
+    perception_only = _flag(context, "perception_only")
     fixed_frame = LaunchConfiguration("fixed_frame").perform(context)
     scan_topic = L2_SCAN_TOPIC if start_slicer else SCAN_TOPIC
 
     actions = [
-        LogInfo(msg="L2 绕行实车入口：扫描 %s，速度出口 %s（经门控），固定系 %s"
-                    % (scan_topic, CMD_TOPIC, fixed_frame)),
-        LogInfo(msg="前提：门控与驱动已由 control.launch.py 拉起，且没有导航在写 %s"
-                    % CMD_TOPIC),
+        LogInfo(msg="L2 实车入口：扫描 %s，固定系 %s" % (scan_topic, fixed_frame)),
+        LogInfo(msg=("感知-only 模式：不启动绕行控制器，不创建 /car_nav2/cmd_vel 发布者。"
+                     if perception_only else
+                     "运动模式：控制器会向 %s 发命令；门控与驱动须先就绪，且不得与导航并行。"
+                     % CMD_TOPIC)),
+        LogInfo(msg=("提示：控制器未启动，当前模式不会输出速度命令。" if perception_only else
+                     "提示：绕行会在检测稳定、位姿与门控条件满足后自动开始。")),
     ]
     if start_slicer:
         # 自带窄带切片：只读点云、只发本包自己的话题，不碰共享配置。
@@ -89,11 +93,12 @@ def _build(context, *args, **kwargs) -> list:
         parameters=[config, {"use_sim_time": False, "scan_topic": scan_topic,
                              "target_frame": fixed_frame}],
     ))
-    actions.append(Node(
-        package="rc27_l2_orbit", executable="orbit_controller", output="screen",
-        parameters=[config, {"use_sim_time": False, "cmd_topic": CMD_TOPIC,
-                             "fixed_frame": fixed_frame, "require_gate_ready": True}],
-    ))
+    if not perception_only:
+        actions.append(Node(
+            package="rc27_l2_orbit", executable="orbit_controller", output="screen",
+            parameters=[config, {"use_sim_time": False, "cmd_topic": CMD_TOPIC,
+                                 "fixed_frame": fixed_frame, "require_gate_ready": True}],
+        ))
     if use_rviz:
         actions.append(Node(package="rviz2", executable="rviz2", output="log",
                             arguments=["-d", os.path.join(package_share, "rviz", RVIZ_CONFIG)],
@@ -113,5 +118,7 @@ def generate_launch_description() -> LaunchDescription:
                               description="窄带切片上限，相对 base_link，须上车按柱高复核"),
         DeclareLaunchArgument("use_rviz", default_value="false",
                               description="是否同时启动 RViz（实车默认不启）"),
+        DeclareLaunchArgument("perception_only", default_value="false",
+                              description="只启动雷达识别与可视化；不创建绕行控制器或速度发布者"),
         OpaqueFunction(function=_build),
     ])

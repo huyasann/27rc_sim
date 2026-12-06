@@ -56,7 +56,7 @@ def _build(context, *args, **kwargs) -> list:
                     % (scan_topic, SCOPED_TOPIC, fixed_frame)),
         LogInfo(msg="会话名必须是 %s —— 门控进程的 --session-id 要与此一致，否则收不到起轮回执"
                     % session_id),
-        LogInfo(msg="前提：四塔门控与串口驱动已在运行，且没有导航在写 /rc27/control/cmd_vel"),
+        LogInfo(msg="前提：四塔门控与串口驱动已在运行；本入口默认 auto_arm=false，门控启停必须由唯一指定的操作者负责；且没有导航在写 /rc27/control/cmd_vel"),
     ]
     if start_slicer:
         actions.append(LogInfo(msg="自带窄带切片已启用：高度带 %s ~ %s m（相对 base_link）"
@@ -99,8 +99,8 @@ def generate_launch_description() -> LaunchDescription:
                               description="固定坐标系：odom（默认）或 map（需定位栈）"),
         DeclareLaunchArgument("session_id", default_value="l2_orbit",
                               description="必须与门控进程 --session-id 完全一致"),
-        DeclareLaunchArgument("auto_arm", default_value="true",
-                              description="起轮回执后是否由本包打开门控；false 时等人手动使能"),
+        DeclareLaunchArgument("auto_arm", default_value="false",
+                              description="默认不自动写门控 enabled，避免与现场路线双写；独占门控时显式设 true"),
         DeclareLaunchArgument("start_slicer", default_value="false",
                               description="是否自带一路窄带切片到 %s" % L2_SCAN_TOPIC),
         DeclareLaunchArgument("slice_min_height", default_value="0.90",
