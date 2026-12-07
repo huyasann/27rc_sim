@@ -22,7 +22,6 @@ def angular_clusters(points: np.ndarray, gap_rad: float) -> list:
     sorted_angles = angles[order]
     gaps = np.diff(np.concatenate((sorted_angles, [sorted_angles[0] + 2.0 * np.pi])))
     break_index = set(np.nonzero(gaps > gap_rad)[0].tolist())
-
     segments = []
     start = 0
     for index in sorted(break_index):
@@ -37,35 +36,81 @@ def angular_clusters(points: np.ndarray, gap_rad: float) -> list:
     return segments
 
 
-def fit_fixed_radius(points: np.ndarray, radius: float) -> np.ndarray | None:
-    """已知半径求圆心：点对圆心候选的逐轴中位数，适合短弧。"""
-    count = points.shape[0]
-    if count < 2 or not math.isfinite(radius) or radius <= 0.0:
+def fit_fixed_radius(points: np.ndarray, radius: float,
+                     sensor_origin: np.ndarray | None = None) -> np.ndarray | None:
+    """Fit circle with known radius using every scan return and robust least squares.
+
+    Deterministic multi-start uses pair-defined circle centers as seeds. The exact-radius
+    fit objective is then minimized over the complete arc with a Huber IRLS step, and the
+    best finite solution is returned. sensor_origin selects the physically visible branch.
+    """
+    points = np.asarray(points, dtype=float)
+    if points.ndim != 2 or points.shape[1] != 2 or points.shape[0] < 3:
         return None
-    index = np.linspace(0, count - 1, min(PAIR_SAMPLES, count)).astype(int)
-    candidates = []
-    for i in range(index.size):
-        first = points[index[i]]
-        for j in range(i + 1, index.size):
-            second = points[index[j]]
-            chord = float(np.linalg.norm(second - first))
+    if not math.isfinite(radius) or radius <= 0.0 or not np.all(np.isfinite(points)):
+        return None
+    count = points.shape[0]
+    sample = np.linspace(0, count - 1, min(PAIR_SAMPLES, count)).astype(int)
+    origin = np.zeros(2) if sensor_origin is None else np.asarray(sensor_origin, dtype=float)
+    if origin.shape != (2,) or not np.all(np.isfinite(origin)):
+        return None
+    seeds = []
+    for ii in range(sample.size):
+        p1 = points[sample[ii]]
+        for jj in range(ii + 1, sample.size):
+            p2 = points[sample[jj]]
+            chord_vec = p2 - p1
+            chord = float(np.linalg.norm(chord_vec))
             if chord < MIN_CHORD_M or chord > 2.0 * radius:
                 continue
-            middle = 0.5 * (first + second)
+            midpoint = 0.5 * (p1 + p2)
             height = math.sqrt(max(radius * radius - 0.25 * chord * chord, 0.0))
-            normal = np.array([-(second[1] - first[1]), second[0] - first[0]]) / chord
-            option_a = middle + height * normal
-            option_b = middle - height * normal
-            candidates.append(option_a if np.linalg.norm(option_a) > np.linalg.norm(option_b)
-                              else option_b)
-    if len(candidates) < MIN_PAIR_CANDIDATES:
+            normal = np.array([-chord_vec[1], chord_vec[0]]) / chord
+            c1, c2 = midpoint + height * normal, midpoint - height * normal
+            # For visible near-side surface, the center is farther from the sensor
+            # than the measured surface. This resolves the two-circle ambiguity.
+            seeds.append(c1 if np.linalg.norm(c1-origin) > np.linalg.norm(c2-origin) else c2)
+    if len(seeds) < MIN_PAIR_CANDIDATES:
         return None
-    center = np.median(np.asarray(candidates), axis=0)
-    return center if np.all(np.isfinite(center)) else None
+    best = None
+    best_cost = math.inf
+    for seed in seeds[::max(1, len(seeds)//80)]:
+        center = seed.copy()
+        for _ in range(30):
+            delta = center[None, :] - points
+            ranges = np.linalg.norm(delta, axis=1)
+            if np.any(ranges < 1e-8):
+                break
+            residual = ranges - radius
+            jac = delta / ranges[:, None]
+            # Huber weights, 5 mm transition, to limit isolated noisy/dropout edges.
+            weights = np.ones_like(residual)
+            mask = np.abs(residual) > 0.005
+            weights[mask] = 0.005 / np.abs(residual[mask])
+            lhs = jac.T @ (weights[:, None] * jac)
+            rhs = jac.T @ (weights * residual)
+            try:
+                step = np.linalg.solve(lhs + 1e-12*np.eye(2), rhs)
+            except np.linalg.LinAlgError:
+                break
+            if not np.all(np.isfinite(step)):
+                break
+            center -= step
+            if np.linalg.norm(step) < 1e-8:
+                break
+        residual = np.linalg.norm(points-center, axis=1) - radius
+        # Visible-branch guard: all sensor-to-surface range vectors point toward center.
+        surface = points - origin
+        toward = center[None, :] - points
+        if np.mean(np.sum(surface*toward, axis=1) > 0.0) < 0.8:
+            continue
+        cost = float(np.median(np.abs(residual))) + 0.25*float(np.sqrt(np.mean(residual**2)))
+        if math.isfinite(cost) and cost < best_cost:
+            best, best_cost = center.copy(), cost
+    return best if best is not None and np.all(np.isfinite(best)) else None
 
 
 def _span_deg(angles: np.ndarray) -> float:
-    """计算角度覆盖跨度：360° 减去最大空档。"""
     angles = np.sort(angles)
     gaps = np.diff(angles)
     wrap_gap = angles[0] + 2.0 * math.pi - angles[-1]
@@ -74,34 +119,30 @@ def _span_deg(angles: np.ndarray) -> float:
 
 
 def visible_arc_deg(points: np.ndarray) -> float:
-    """传感器视角看到的弧张角。"""
     if points.shape[0] < 2:
         return 0.0
+    # Historical public metric is angular coverage of the scan returns around their
+    # origin (used by standalone scan-plane fixtures). Fixed-frame detector calls this
+    # with center-translated points to measure cylinder arc at its fitted center.
     return _span_deg(np.arctan2(points[:, 1], points[:, 0]))
 
 
 def arc_coverage_deg(points: np.ndarray, center: np.ndarray) -> float:
-    """以拟合圆心观察的弧张角，仅作诊断。"""
     if points.shape[0] < 2:
         return 0.0
     return _span_deg(np.arctan2(points[:, 1] - center[1], points[:, 0] - center[0]))
 
 
 def quaternion_to_matrix(x: float, y: float, z: float, w: float) -> np.ndarray:
-    """四元数转完整 3D 旋转矩阵。"""
     return np.array([
-        [1.0 - 2.0 * (y * y + z * z), 2.0 * (x * y - z * w),
-         2.0 * (x * z + y * w)],
-        [2.0 * (x * y + z * w), 1.0 - 2.0 * (x * x + z * z),
-         2.0 * (y * z - x * w)],
-        [2.0 * (x * z - y * w), 2.0 * (y * z + x * w),
-         1.0 - 2.0 * (x * x + y * y)],
+        [1.0 - 2.0 * (y * y + z * z), 2.0 * (x * y - z * w), 2.0 * (x * z + y * w)],
+        [2.0 * (x * y + z * w), 1.0 - 2.0 * (x * x + z * z), 2.0 * (y * z - x * w)],
+        [2.0 * (x * z - y * w), 2.0 * (y * z + x * w), 1.0 - 2.0 * (x * x + y * y)],
     ])
 
 
 def transform_scan_points(points: np.ndarray, translation: np.ndarray,
                           rotation: np.ndarray) -> np.ndarray:
-    """将 LaserScan 平面点变换到目标系后投影到水平 XY 平面。"""
     points = np.asarray(points, dtype=np.float64)
     translation = np.asarray(translation, dtype=np.float64)
     rotation = np.asarray(rotation, dtype=np.float64)

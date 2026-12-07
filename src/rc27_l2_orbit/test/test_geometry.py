@@ -9,10 +9,10 @@ import pytest
 
 from rc27_l2_orbit.circle_geometry import (arc_coverage_deg, angular_clusters,
                                           fit_fixed_radius, quaternion_to_matrix,
-                                          transform_scan_points)
+                                          transform_scan_points, visible_arc_deg)
 
 RADIUS = 0.135          # 柱半径
-RANGE = 0.585           # 圆心距
+RANGE = 0.585           # 仿真圆心距；实车首轮为 0.785m
 GAP = math.radians(8.0)  # 分簇门限，与节点默认一致
 
 
@@ -122,6 +122,9 @@ def test_arc_coverage_matches_visible_span():
     points = ring_points(truth, span_deg=26.7)
     # 弧长张角按"点相对圆心的角度"算，应接近采样跨度
     assert arc_coverage_deg(points, truth) == pytest.approx(26.7, abs=2.0)
+    # Scan-bearing span around the sensor differs from arc coverage at the cylinder center.
+    assert visible_arc_deg(points) == pytest.approx(7.86, abs=0.1)
+    assert visible_arc_deg(points) != pytest.approx(26.7, abs=2.0)
 
 
 def test_clusters_separate_pillar_from_clutter():

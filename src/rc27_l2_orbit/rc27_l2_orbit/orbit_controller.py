@@ -100,6 +100,11 @@ FAULT_SETTLE_S = 1.00         # 重捕获静默期
 # 首次进入 ORBIT 时先只做"径向靠近 + 航向对齐"，进入包络才开始计圈和故障计时；
 # 超过这个时间还进不去就中止——否则"永远进不去"会退化成永远不报错。
 CAPTURE_TIMEOUT_S = 12.0      # 入场收敛窗口
+# 硬限位：圆心距比目标再近这么多就立即中止，任何状态都不再做转向/绕行。
+# 实车 0.785 - 0.125 = 0.660 = 柱半径 0.135 + 车体角半径 sqrt(0.35^2+0.35^2)=0.495
+# + 30mm 余量；低于它原地转向就能扫到柱面，而"先转再走"的捕获流程没有别的机会停下。
+# 用相对目标而不是绝对值：仿真目标是 0.585（纯运动学、不做碰撞），绝对值会全线误触发。
+CAPTURE_MIN_MARGIN_M = 0.125
 # 底盘未跟随看门狗：指令非零但车没位移（底盘未使能、门控没转发、低速死区卡住）。
 # 没有这条时状态会一直显示 ORBIT、圈数不动、谁也不知道车其实没走。
 STALL_TIMEOUT_S = 3.0         # 判定窗口
@@ -215,6 +220,7 @@ class OrbitController(Node):
         self._ready_ns = 0           # 最近一次收到就绪心跳的时刻
         self._last_tick_ns = None    # 上一控制周期时刻
         self._capturing = False      # 入场捕获中：只靠近、不计圈、不判故障
+        self._capture_phase = "RADIAL_ALIGN"  # RADIAL_ALIGN/APPROACH/HEADING_ALIGN
         self._orbit_enter_ns = 0     # 首次进入 ORBIT 的时刻（捕获窗口计时）
         self._stall_ref = None       # (时刻, x, y)：底盘跟随判定基准
         self._hold_reason = ""       # 最近一次暂停/等待的原因，随状态发布出去
@@ -351,6 +357,14 @@ class OrbitController(Node):
             return
         radius = math.hypot(x - cx, y - cy)
         phi = math.atan2(y - cy, x - cx)
+        # 硬限位先于一切运动分支：捕获期不判半径故障，若这里也不拦，方向或圆心估计
+        # 一旦出错，就只能等 capture_timeout（60s x 0.025m/s）撞上去才停。
+        min_radius = self._radius_des - CAPTURE_MIN_MARGIN_M
+        if radius < min_radius:
+            self._trip("离柱过近：圆心距 %.3fm < %.3fm（目标 %.3fm 以内再近 %.0fmm），"
+                       "原地转向即可扫到柱面；请人工后移后重启"
+                       % (radius, min_radius, self._radius_des, CAPTURE_MIN_MARGIN_M * 1000.0))
+            return
         error_radius = radius - self._radius_des
         error_heading = wrap_angle(phi - yaw)
         # 独立的速度观测：只信雷达量到的柱心几何，用来在里程计说谎时还能说话
@@ -367,6 +381,7 @@ class OrbitController(Node):
             self._stall_ref = None
             if not resumed:
                 self._capturing = True
+                self._capture_phase = "RADIAL_ALIGN"
                 # 捕获窗口只从第一次进 ORBIT 起算：中间掉回 WAITING 不能重置它，
                 # 否则"识别一直不稳"会让窗口无限续期，变成永远不结束的靠近。
                 if self._orbit_enter_ns == 0:
@@ -387,6 +402,7 @@ class OrbitController(Node):
                        and abs(error_heading) <= self._heading_fault)
             if in_band:
                 self._capturing = False
+                self._capture_phase = "ORBIT"
                 # 计圈与斜坡都从"真正进入包络"算起：否则靠近那段也被算进第一圈，
                 # 1 圈会在还差十几度的地方就收尾。
                 self._start_ns = now_ns
@@ -454,12 +470,37 @@ class OrbitController(Node):
                 return
 
         if self._capturing:
-            # 只靠近 + 对齐：不给切向速度，避免在包络外就开始画圈
-            vx = clamp(-self._k_radius * error_radius, -self._max_linear, self._max_linear)
+            # 分三段捕获：先原地转到径向方向，再沿径向进/退，最后原地把航向对齐到绕行朝向。
+            # 整个捕获期 vy=0 且 omega=0，绝不带着切向速度绕行；半径与航向都进包络后，
+            # 下一拍才开始计圈和切向运动。
+            # 航向恒为 phi：body x 指向柱心外侧。于是径向速度的符号自己就分开了——
+            # 偏远（error>0）vx<0 倒车靠近，偏近（error<0）vx>0 前进远离。两个方向都不需要
+            # 把车头调转 180°，也就没有"先转半圈再走"那段扫掠风险。
+            radial_heading = wrap_angle(phi)
+            radial_error = wrap_angle(radial_heading - yaw)
+            heading_deadband = max(0.02, 0.5 * self._heading_fault)
+            if abs(error_radius) > self._radius_fault:
+                self._capture_phase = "RADIAL_ALIGN"
+                if abs(radial_error) > heading_deadband:
+                    vx = 0.0
+                    heading_cmd = clamp(self._k_heading * radial_error,
+                                        -self._max_angular, self._max_angular)
+                else:
+                    self._capture_phase = "APPROACH"
+                    vx = clamp(-self._k_radius * error_radius,
+                               -self._max_linear, self._max_linear)
+                    heading_cmd = clamp(self._k_heading * radial_error,
+                                        -self._max_angular, self._max_angular)
+            else:
+                # 半径已进带，只剩航向。绕行阶段的航向目标就是 phi（车体 x 轴指向
+                # 柱心，切向速度走 body y），所以末段必须对齐 phi，不能对齐"切向"
+                # ——两者差 90°，对齐切向会永远进不了 ±3° 包络。
+                self._capture_phase = "HEADING_ALIGN"
+                vx = 0.0
+                heading_cmd = clamp(self._k_heading * error_heading,
+                                    -self._max_angular, self._max_angular)
             vy = 0.0
             omega = 0.0
-            heading_cmd = clamp(self._k_heading * error_heading,
-                                -self._max_angular, self._max_angular)
         else:
             elapsed = (now_ns - self._start_ns) / 1e9
             omega = self._omega_des * clamp(elapsed / RAMP_TIME_S, 0.0, 1.0)
@@ -639,6 +680,7 @@ class OrbitController(Node):
             "wmax_rps": self._max_angular,
             "gate_ready": bool(self._gate_ready()),
             "capturing": bool(self._capturing),
+            "capture_phase": self._capture_phase,
             "reason": self._hold_reason if self._state in ("WAITING", "PAUSED") else "",
             "center_age_s": None if self._center is None else
             round((self.get_clock().now().nanoseconds - self._center_ns) / 1e9, 2),
