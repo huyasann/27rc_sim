@@ -250,9 +250,18 @@ class OrbitController(Node):
 
         self.create_timer(CONTROL_PERIOD_S, self._control)
         self.create_timer(STATE_PERIOD_S, self._publish_state)
+        # 启动时把"这轮实际用的几何/限值"打全，YAML 配错时第一行日志就能看出来，
+        # 不用等跑到一半才发现目标半径或硬限位不对。
         self.get_logger().info(
-            "绕行控制启动：半径 %.3fm，角速度 %.2frad/s，目标 %.1f 圈，出口 %s"
-            % (self._radius_des, self._omega_des, self._laps_target, self._cmd_topic))
+            "绕行控制启动：半径 %.3fm，角速度 %.2frad/s（切向 %.4fm/s），目标 %.1f 圈，出口 %s"
+            % (self._radius_des, self._omega_des, self._radius_des * self._omega_des,
+               self._laps_target, self._cmd_topic))
+        self.get_logger().info(
+            "保护参数：硬限位 %.3fm（目标内缩 %.0fmm），半径故障 %.0fmm/%.1fs，"
+            "航向故障 %.1fdeg，捕获超时 %.0fs，限幅 %.3fm/s 与 %.2frad/s"
+            % (self._radius_des - CAPTURE_MIN_MARGIN_M, CAPTURE_MIN_MARGIN_M * 1000.0,
+               self._radius_fault * 1000.0, FAULT_HOLD_S, math.degrees(self._heading_fault),
+               self._capture_timeout, self._max_linear, self._max_angular))
 
     # ---- 输入 ----
     def _on_center(self, msg: PoseStamped) -> None:
